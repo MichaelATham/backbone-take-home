@@ -1,0 +1,139 @@
+{
+  "question": "For each week, did the delivered therapy meet the goal documented in Rowan\u2019s treatment plan? State the goal, the relevant therapy-day and minute totals, and whether it was met, not met, or cannot be determined from the current record.",
+  "id": "DEV-03",
+  "intents": [
+    "compliance",
+    "minutes"
+  ],
+  "patients": [
+    "HG-M042"
+  ],
+  "collection": false,
+  "sections": {
+    "HG-M042": {
+      "period": [
+        "2026-01-05",
+        "2026-01-30"
+      ],
+      "sessions": {
+        "by_type": {
+          "individual": 5,
+          "group": 5,
+          "family": 2
+        },
+        "by_type_high": {
+          "individual": 5,
+          "group": 5,
+          "family": 2
+        },
+        "total": [
+          12,
+          12
+        ],
+        "distinct_days": [
+          11,
+          11
+        ],
+        "encounters": [
+          "HG-E101",
+          "HG-E102",
+          "HG-E104",
+          "HG-E105",
+          "HG-E107",
+          "HG-E110",
+          "HG-E111",
+          "HG-E112",
+          "HG-E113",
+          "HG-E115",
+          "HG-E118",
+          "HG-E119"
+        ],
+        "unresolved": []
+      },
+      "minutes_total": [
+        585,
+        595
+      ],
+      "weeks": [
+        {
+          "week_start": "2026-01-05",
+          "week_end": "2026-01-11",
+          "days_low": 3,
+          "days_high": 3,
+          "minutes_low": 140,
+          "minutes_high": 140,
+          "status": "not_met",
+          "uncertain": [],
+          "partial": false
+        },
+        {
+          "week_start": "2026-01-12",
+          "week_end": "2026-01-18",
+          "days_low": 2,
+          "days_high": 2,
+          "minutes_low": 120,
+          "minutes_high": 120,
+          "status": "not_met",
+          "uncertain": [],
+          "partial": false
+        },
+        {
+          "week_start": "2026-01-19",
+          "week_end": "2026-01-25",
+          "days_low": 3,
+          "days_high": 3,
+          "minutes_low": 180,
+          "minutes_high": 180,
+          "status": "met",
+          "uncertain": [],
+          "partial": false
+        },
+        {
+          "week_start": "2026-01-26",
+          "week_end": "2026-02-01",
+          "days_low": 3,
+          "days_high": 3,
+          "minutes_low": 145,
+          "minutes_high": 155,
+          "status": "undetermined",
+          "uncertain": [
+            "HG-E115"
+          ],
+          "partial": true
+        }
+      ],
+      "consecutive_below": {
+        "verdict": "yes",
+        "definite_pairs": [
+          [
+            "2026-01-05",
+            "2026-01-12"
+          ]
+        ],
+        "possible_pairs": []
+      },
+      "measures": [
+        {
+          "instrument": "PHQ-9",
+          "score": 18,
+          "completed": "2026-01-05",
+          "primary_source": "BH-D002"
+        },
+        {
+          "instrument": "PHQ-9",
+          "score": 14,
+          "completed": "2026-01-16",
+          "primary_source": "BH-D013"
+        },
+        {
+          "instrument": "PHQ-9",
+          "score": 10,
+          "completed": "2026-01-30",
+          "primary_source": "BH-D115"
+        }
+      ],
+      "days": {}
+    }
+  },
+  "latency_ms": 0.79
+}

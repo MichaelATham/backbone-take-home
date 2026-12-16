@@ -1,0 +1,3275 @@
+{
+  "schema": "chartabs.patient/1",
+  "policy": "authority",
+  "reconciler": "recon-1.4",
+  "patient": {
+    "mrn": "HG-M042",
+    "name": "Rowan Mercer",
+    "dob": "1991-04-12"
+  },
+  "episode": {
+    "start": "2026-01-05",
+    "end": "2026-01-30",
+    "basis": "treatment plan episode dates",
+    "evidence": [
+      {
+        "doc_id": "BH-D003",
+        "line": 6,
+        "start": 198,
+        "end": 242,
+        "quote": "Episode dates: 2026-01-05 through 2026-01-30"
+      }
+    ]
+  },
+  "plans": [
+    {
+      "plan_id": "BH-D003",
+      "min_days": 3,
+      "min_minutes": 150,
+      "week_start": 0,
+      "therapy_day_services": [
+        "family",
+        "group",
+        "individual"
+      ],
+      "minute_services": [
+        "family",
+        "group",
+        "individual"
+      ],
+      "excluded_services": [
+        "medication_management",
+        "care_coordination",
+        "collateral"
+      ],
+      "patient_present_only": true,
+      "effective_from": "2026-01-05",
+      "episode_start": "2026-01-05",
+      "episode_end": "2026-01-30",
+      "signed": true,
+      "ev": {
+        "goal": {
+          "doc_id": "BH-D003",
+          "line": 12,
+          "start": 779,
+          "end": 918,
+          "quote": "Local treatment participation goal: at least 3 therapy days and at least 150 minutes of patient-present therapy in each Monday\u2013Sunday week."
+        },
+        "therapy_day": {
+          "doc_id": "BH-D003",
+          "line": 12,
+          "start": 919,
+          "end": 1025,
+          "quote": "A therapy day is a calendar day on which Rowan participates in individual, group, or family psychotherapy."
+        },
+        "qualifying": {
+          "doc_id": "BH-D003",
+          "line": 12,
+          "start": 1026,
+          "end": 1110,
+          "quote": "Patient-present individual, group, and family therapy contribute to the minute goal."
+        },
+        "excluded": {
+          "doc_id": "BH-D003",
+          "line": 12,
+          "start": 1111,
+          "end": 1216,
+          "quote": "Medication management, contacts with collateral informants only, and care coordination do not contribute."
+        },
+        "episode": {
+          "doc_id": "BH-D003",
+          "line": 6,
+          "start": 198,
+          "end": 242,
+          "quote": "Episode dates: 2026-01-05 through 2026-01-30"
+        }
+      },
+      "effective_to": "2026-01-30"
+    }
+  ],
+  "encounters": [
+    {
+      "key": "HG-E101",
+      "encounter_id": "HG-E101",
+      "date": "2026-01-05",
+      "service": "individual",
+      "therapy_service": true,
+      "status": "attended",
+      "disposition": "attended",
+      "minutes": {
+        "low": 50,
+        "high": 50,
+        "resolved": true
+      },
+      "present_intervals": "09:00\u201309:50",
+      "scheduled": "09:00\u201309:50",
+      "excluded_intervals": null,
+      "span_minutes": 50,
+      "arrival": null,
+      "departure": null,
+      "candidates": [
+        {
+          "minutes": 50,
+          "intervals": "09:00\u201309:50",
+          "basis": "explicit patient-contact interval(s)",
+          "doc_id": "BH-D002",
+          "claim_id": "BH-D002#n0",
+          "evidence": [
+            {
+              "doc_id": "BH-D002",
+              "line": 8,
+              "start": 268,
+              "end": 321,
+              "quote": "Patient-present individual therapy: 09:00\u201309:50 local"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "claim_id": "BH-D002#n0",
+          "doc_id": "BH-D002",
+          "role": "clinical_note",
+          "rank": 80,
+          "disposition": "attended",
+          "establishes": true
+        },
+        {
+          "claim_id": "BH-D006#t0r0",
+          "doc_id": "BH-D006",
+          "role": "schedule",
+          "rank": 50,
+          "disposition": "attended",
+          "establishes": true
+        }
+      ],
+      "decisions": [
+        {
+          "rule": "presence",
+          "text": "Presence = present (attended) per BH-D002 (clinical_note).",
+          "evidence": [
+            {
+              "doc_id": "BH-D002",
+              "line": 13,
+              "start": 918,
+              "end": 990,
+              "quote": "Rowan arrived independently and participated throughout the appointment."
+            }
+          ]
+        }
+      ],
+      "conflicts": [],
+      "reasons": [
+        {
+          "doc_id": "BH-D002",
+          "line": 11,
+          "start": 378,
+          "end": 534,
+          "quote": "Reason for care: Rowan describes several weeks of low mood, reduced interest in usual activities, fragmented sleep, and difficulty beginning ordinary tasks."
+        }
+      ]
+    },
+    {
+      "key": "HG-E102",
+      "encounter_id": "HG-E102",
+      "date": "2026-01-06",
+      "service": "group",
+      "therapy_service": true,
+      "status": "attended",
+      "disposition": "attended",
+      "minutes": {
+        "low": 45,
+        "high": 45,
+        "resolved": true
+      },
+      "present_intervals": "10:15\u201310:45, 11:00\u201311:15",
+      "scheduled": "10:00\u201311:30",
+      "excluded_intervals": "10:45\u201311:00",
+      "span_minutes": 60,
+      "arrival": "10:15",
+      "departure": "11:15",
+      "candidates": [
+        {
+          "minutes": 45,
+          "intervals": "10:15\u201310:45, 11:00\u201311:15",
+          "basis": "attendance: arrival 10:15, departure 11:15 \u2229 scheduled 10:00\u201311:30 \u2212 excluded 10:45\u201311:00",
+          "doc_id": "BH-D005",
+          "claim_id": null,
+          "evidence": [
+            {
+              "doc_id": "BH-D005",
+              "line": 10,
+              "start": 429,
+              "end": 521,
+              "quote": "2026-01-06 | HG-E102   | 10:00\u201311:30    | 10:15           | 11:15            | Attended part"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "claim_id": "BH-D004#n0",
+          "doc_id": "BH-D004",
+          "role": "clinical_note",
+          "rank": 80,
+          "disposition": "attended",
+          "establishes": true
+        },
+        {
+          "claim_id": "BH-D005#t0r0",
+          "doc_id": "BH-D005",
+          "role": "attendance",
+          "rank": 70,
+          "disposition": "attended_partial",
+          "establishes": true
+        },
+        {
+          "claim_id": "BH-D006#t0r1",
+          "doc_id": "BH-D006",
+          "role": "schedule",
+          "rank": 50,
+          "disposition": "attended_partial",
+          "establishes": true
+        }
+      ],
+      "decisions": [
+        {
+          "rule": "presence",
+          "text": "Presence = present (attended) per BH-D004 (clinical_note).",
+          "evidence": [
+            {
+              "doc_id": "BH-D004",
+              "line": 14,
+              "start": 1193,
+              "end": 1318,
+              "quote": "Rowan practiced a breathing exercise and selected reading the message before deciding how to respond as a possible next step."
+            }
+          ]
+        },
+        {
+          "rule": "non_therapeutic_time",
+          "text": "Non-therapeutic interval(s) 10:45\u201311:00 excluded from patient minutes.",
+          "evidence": [
+            {
+              "doc_id": "BH-D004",
+              "line": 12,
+              "start": 757,
+              "end": 806,
+              "quote": "The whole group took a break from 10:45 to 11:00."
+            }
+          ]
+        }
+      ],
+      "conflicts": [],
+      "reasons": []
+    },
+    {
+      "key": "HG-E103",
+      "encounter_id": "HG-E103",
+      "date": "2026-01-08",
+      "service": "individual",
+      "therapy_service": true,
+      "status": "not_attended",
+      "disposition": "no_show",
+      "minutes": {
+        "low": 0,
+        "high": 0,
+        "resolved": true
+      },
+      "present_intervals": null,
+      "scheduled": "11:00\u201311:45",
+      "excluded_intervals": null,
+      "span_minutes": null,
+      "arrival": null,
+      "departure": null,
+      "candidates": [],
+      "sources": [
+        {
+          "claim_id": "BH-D015#n0",
+          "doc_id": "BH-D015",
+          "role": "schedule",
+          "rank": 50,
+          "disposition": "no_show",
+          "establishes": true
+        },
+        {
+          "claim_id": "BH-D006#t0r2",
+          "doc_id": "BH-D006",
+          "role": "schedule",
+          "rank": 50,
+          "disposition": "no_show",
+          "establishes": true
+        }
+      ],
+      "decisions": [
+        {
+          "rule": "presence",
+          "text": "Presence = absent (no_show) per BH-D015 (schedule).",
+          "evidence": [
+            {
+              "doc_id": "BH-D015",
+              "line": 11,
+              "start": 513,
+              "end": 547,
+              "quote": "11:45: Appointment marked no show."
+            }
+          ]
+        }
+      ],
+      "conflicts": [],
+      "reasons": []
+    },
+    {
+      "key": "HG-E104",
+      "encounter_id": "HG-E104",
+      "date": "2026-01-09",
+      "service": "family",
+      "therapy_service": true,
+      "status": "attended",
+      "disposition": "attended",
+      "minutes": {
+        "low": 45,
+        "high": 45,
+        "resolved": true
+      },
+      "present_intervals": "14:00\u201314:45",
+      "scheduled": "14:00\u201314:45",
+      "excluded_intervals": null,
+      "span_minutes": 45,
+      "arrival": null,
+      "departure": null,
+      "candidates": [
+        {
+          "minutes": 45,
+          "intervals": "14:00\u201314:45",
+          "basis": "documented interval + statement that the patient was present throughout",
+          "doc_id": "BH-D007",
+          "claim_id": "BH-D007#n0",
+          "evidence": [
+            {
+              "doc_id": "BH-D007",
+              "line": 6,
+              "start": 213,
+              "end": 242,
+              "quote": "2026-01-09, 14:00\u201314:45 local"
+            },
+            {
+              "doc_id": "BH-D007",
+              "line": 9,
+              "start": 343,
+              "end": 394,
+              "quote": "Patient-present family therapy duration: 45 minutes"
+            }
+          ]
+        },
+        {
+          "minutes": 45,
+          "intervals": "14:00\u201314:45",
+          "basis": "documented interval + statement that the patient was present throughout",
+          "doc_id": "BH-D008",
+          "claim_id": "BH-D008#n0",
+          "evidence": [
+            {
+              "doc_id": "BH-D008",
+              "line": 6,
+              "start": 225,
+              "end": 242,
+              "quote": "14:00\u201314:45 local"
+            },
+            {
+              "doc_id": "BH-D008",
+              "line": 8,
+              "start": 348,
+              "end": 384,
+              "quote": "both present for the full 45 minutes"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "claim_id": "BH-D007#n0",
+          "doc_id": "BH-D007",
+          "role": "clinical_note",
+          "rank": 80,
+          "disposition": "attended",
+          "establishes": true
+        },
+        {
+          "claim_id": "BH-D008#n0",
+          "doc_id": "BH-D008",
+          "role": "clinical_note",
+          "rank": 80,
+          "disposition": "attended",
+          "establishes": true
+        },
+        {
+          "claim_id": "BH-D006#t0r3",
+          "doc_id": "BH-D006",
+          "role": "schedule",
+          "rank": 50,
+          "disposition": "attended",
+          "establishes": true
+        }
+      ],
+      "decisions": [
+        {
+          "rule": "presence",
+          "text": "Presence = present (attended) per BH-D007 (clinical_note).",
+          "evidence": [
+            {
+              "doc_id": "BH-D007",
+              "line": 12,
+              "start": 532,
+              "end": 618,
+              "quote": "Rowan described feeling watched when asked repeatedly whether they had contacted work."
+            }
+          ]
+        },
+        {
+          "rule": "corroborated_minutes",
+          "text": "2 independent bases agree on 45 min: BH-D007 (documented interval + statement that the patient was present throughout); BH-D008 (documented interval + statement that the patient was present throughout)"
+        }
+      ],
+      "conflicts": [],
+      "reasons": []
+    },
+    {
+      "key": "HG-E105",
+      "encounter_id": "HG-E105",
+      "date": "2026-01-12",
+      "service": "group",
+      "therapy_service": true,
+      "status": "attended",
+      "disposition": "attended",
+      "minutes": {
+        "low": 75,
+        "high": 75,
+        "resolved": true
+      },
+      "present_intervals": "10:00\u201310:40, 10:55\u201311:30",
+      "scheduled": "10:00\u201311:30",
+      "excluded_intervals": "10:40\u201310:55",
+      "span_minutes": 90,
+      "arrival": "10:00",
+      "departure": "11:30",
+      "candidates": [
+        {
+          "minutes": 75,
+          "intervals": "10:00\u201310:40, 10:55\u201311:30",
+          "basis": "attendance: arrival 10:00, departure 11:30 \u2229 scheduled 10:00\u201311:30 \u2212 excluded 10:40\u201310:55",
+          "doc_id": "BH-D005",
+          "claim_id": null,
+          "evidence": [
+            {
+              "doc_id": "BH-D005",
+              "line": 11,
+              "start": 522,
+              "end": 614,
+              "quote": "2026-01-12 | HG-E105   | 10:00\u201311:30    | 10:00           | 11:30            | Attended full"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "claim_id": "BH-D009#n0",
+          "doc_id": "BH-D009",
+          "role": "clinical_note",
+          "rank": 80,
+          "disposition": "attended",
+          "establishes": true
+        },
+        {
+          "claim_id": "BH-D005#t0r1",
+          "doc_id": "BH-D005",
+          "role": "attendance",
+          "rank": 70,
+          "disposition": "attended",
+          "establishes": true
+        },
+        {
+          "claim_id": "BH-D006#t0r4",
+          "doc_id": "BH-D006",
+          "role": "schedule",
+          "rank": 50,
+          "disposition": "attended",
+          "establishes": true
+        }
+      ],
+      "decisions": [
+        {
+          "rule": "presence",
+          "text": "Presence = present (attended) per BH-D009 (clinical_note).",
+          "evidence": [
+            {
+              "doc_id": "BH-D009",
+              "line": 14,
+              "start": 906,
+              "end": 972,
+              "quote": "Rowan contributed an example about leaving work messages unopened."
+            }
+          ]
+        },
+        {
+          "rule": "non_therapeutic_time",
+          "text": "Non-therapeutic interval(s) 10:40\u201310:55 excluded from patient minutes.",
+          "evidence": [
+            {
+              "doc_id": "BH-D009",
+              "line": 12,
+              "start": 563,
+              "end": 587,
+              "quote": "Group break: 10:40\u201310:55"
+            }
+          ]
+        }
+      ],
+      "conflicts": [],
+      "reasons": []
+    },
+    {
+      "key": "HG-E106",
+      "encounter_id": "HG-E106",
+      "date": "2026-01-13",
+      "service": "medication_management",
+      "therapy_service": false,
+      "status": "attended",
+      "disposition": "attended",
+      "minutes": {
+        "low": 25,
+        "high": 25,
+        "resolved": true
+      },
+      "present_intervals": "09:00\u201309:25",
+      "scheduled": "09:00\u201309:25",
+      "excluded_intervals": null,
+      "span_minutes": 25,
+      "arrival": null,
+      "departure": null,
+      "candidates": [
+        {
+          "minutes": 25,
+          "intervals": "09:00\u201309:25",
+          "basis": "explicit patient-contact interval(s)",
+          "doc_id": "BH-D010",
+          "claim_id": "BH-D010#n0",
+          "evidence": [
+            {
+              "doc_id": "BH-D010",
+              "line": 7,
+              "start": 225,
+              "end": 255,
+              "quote": "Actual visit 09:00\u201309:25 local"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "claim_id": "BH-D010#n0",
+          "doc_id": "BH-D010",
+          "role": "clinical_note",
+          "rank": 80,
+          "disposition": "attended",
+          "establishes": true
+        },
+        {
+          "claim_id": "BH-D006#t0r5",
+          "doc_id": "BH-D006",
+          "role": "schedule",
+          "rank": 50,
+          "disposition": "attended",
+          "establishes": true
+        }
+      ],
+      "decisions": [
+        {
+          "rule": "presence",
+          "text": "Presence = present (attended) per BH-D010 (clinical_note).",
+          "evidence": [
+            {
+              "doc_id": "BH-D010",
+              "line": 11,
+              "start": 340,
+              "end": 381,
+              "quote": "Rowan attended for medication management."
+            }
+          ]
+        }
+      ],
+      "conflicts": [],
+      "reasons": []
+    },
+    {
+      "key": "HG-E107",
+      "encounter_id": "HG-E107",
+      "date": "2026-01-14",
+      "service": "individual",
+      "therapy_service": true,
+      "status": "attended",
+      "disposition": "attended",
+      "minutes": {
+        "low": 45,
+        "high": 45,
+        "resolved": true
+      },
+      "present_intervals": "11:00\u201311:45",
+      "scheduled": "11:00\u201311:45",
+      "excluded_intervals": null,
+      "span_minutes": 45,
+      "arrival": null,
+      "departure": null,
+      "candidates": [
+        {
+          "minutes": 45,
+          "intervals": "11:00\u201311:45",
+          "basis": "explicit patient-contact interval(s)",
+          "doc_id": "BH-D011",
+          "claim_id": "BH-D011#n0",
+          "evidence": [
+            {
+              "doc_id": "BH-D011",
+              "line": 7,
+              "start": 233,
+              "end": 274,
+              "quote": "Patient-present session 11:00\u201311:45 local"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "claim_id": "BH-D011#n0",
+          "doc_id": "BH-D011",
+          "role": "clinical_note",
+          "rank": 80,
+          "disposition": "attended",
+          "establishes": true
+        },
+        {
+          "claim_id": "BH-D006#t0r6",
+          "doc_id": "BH-D006",
+          "role": "schedule",
+          "rank": 50,
+          "disposition": "attended",
+          "establishes": true
+        }
+      ],
+      "decisions": [
+        {
+          "rule": "presence",
+          "text": "Presence = present (attended) per BH-D011 (clinical_note).",
+          "evidence": [
+            {
+              "doc_id": "BH-D011",
+              "line": 11,
+              "start": 357,
+              "end": 508,
+              "quote": "Rowan reported completing several small activities since the prior individual appointment, including opening a work message and taking two short walks."
+            }
+          ]
+        }
+      ],
+      "conflicts": [],
+      "reasons": []
+    },
+    {
+      "key": "HG-E108",
+      "encounter_id": "HG-E108",
+      "date": "2026-01-15",
+      "service": "group",
+      "therapy_service": true,
+      "status": "not_attended",
+      "disposition": "cancelled_clinic",
+      "minutes": {
+        "low": 0,
+        "high": 0,
+        "resolved": true
+      },
+      "present_intervals": null,
+      "scheduled": "10:00\u201311:30",
+      "excluded_intervals": null,
+      "span_minutes": null,
+      "arrival": null,
+      "departure": null,
+      "candidates": [],
+      "sources": [
+        {
+          "claim_id": "BH-D016#n0",
+          "doc_id": "BH-D016",
+          "role": "schedule",
+          "rank": 50,
+          "disposition": "cancelled_clinic",
+          "establishes": true
+        },
+        {
+          "claim_id": "BH-D006#t0r7",
+          "doc_id": "BH-D006",
+          "role": "schedule",
+          "rank": 50,
+          "disposition": "cancelled_clinic",
+          "establishes": true
+        }
+      ],
+      "decisions": [
+        {
+          "rule": "presence",
+          "text": "Presence = absent (cancelled_clinic) per BH-D016 (schedule).",
+          "evidence": [
+            {
+              "doc_id": "BH-D016",
+              "line": 9,
+              "start": 284,
+              "end": 405,
+              "quote": "The coping skills group scheduled for January 15 from 10:00 to 11:30 is cancelled by the clinic because of staff illness."
+            }
+          ]
+        }
+      ],
+      "conflicts": [],
+      "reasons": []
+    },
+    {
+      "key": "HG-E109",
+      "encounter_id": "HG-E109",
+      "date": "2026-01-16",
+      "service": "collateral",
+      "therapy_service": false,
+      "status": "not_attended",
+      "disposition": "absent",
+      "minutes": {
+        "low": 0,
+        "high": 0,
+        "resolved": true
+      },
+      "present_intervals": null,
+      "scheduled": "14:00\u201314:40",
+      "excluded_intervals": null,
+      "span_minutes": null,
+      "arrival": null,
+      "departure": null,
+      "candidates": [],
+      "sources": [
+        {
+          "claim_id": "BH-D012#n0",
+          "doc_id": "BH-D012",
+          "role": "clinical_note",
+          "rank": 80,
+          "disposition": "absent",
+          "establishes": true
+        },
+        {
+          "claim_id": "BH-D006#t0r8",
+          "doc_id": "BH-D006",
+          "role": "schedule",
+          "rank": 50,
+          "disposition": "attended",
+          "establishes": true
+        }
+      ],
+      "decisions": [
+        {
+          "rule": "presence",
+          "text": "Presence = absent (absent) per BH-D012 (clinical_note).",
+          "evidence": [
+            {
+              "doc_id": "BH-D012",
+              "line": 8,
+              "start": 318,
+              "end": 358,
+              "quote": "Rowan was absent for the entire contact."
+            }
+          ]
+        }
+      ],
+      "conflicts": [
+        {
+          "field": "patient_presence",
+          "status": "resolved",
+          "kept": {
+            "value": "absent",
+            "doc_id": "BH-D012",
+            "role": "clinical_note"
+          },
+          "superseded": {
+            "value": "present",
+            "doc_id": "BH-D006",
+            "role": "schedule"
+          },
+          "basis": "clinical_note (authority 80) outranks schedule (authority 50)"
+        }
+      ],
+      "reasons": []
+    },
+    {
+      "key": "HG-E110",
+      "encounter_id": "HG-E110",
+      "date": "2026-01-19",
+      "service": "group",
+      "therapy_service": true,
+      "status": "attended",
+      "disposition": "attended",
+      "minutes": {
+        "low": 60,
+        "high": 60,
+        "resolved": true
+      },
+      "present_intervals": "10:00\u201310:45, 11:00\u201311:15",
+      "scheduled": "10:00\u201311:30",
+      "excluded_intervals": "10:45\u201311:00",
+      "span_minutes": 75,
+      "arrival": "10:00",
+      "departure": "11:15",
+      "candidates": [
+        {
+          "minutes": 60,
+          "intervals": "10:00\u201310:45, 11:00\u201311:15",
+          "basis": "attendance: arrival 10:00, departure 11:15 \u2229 scheduled 10:00\u201311:30 \u2212 excluded 10:45\u201311:00",
+          "doc_id": "BH-D103",
+          "claim_id": null,
+          "evidence": [
+            {
+              "doc_id": "BH-D103",
+              "line": 7,
+              "start": 243,
+              "end": 319,
+              "quote": "departure for HG-E110 is 11:15, replacing the original roster value of 11:30"
+            },
+            {
+              "doc_id": "BH-D103",
+              "line": 7,
+              "start": 329,
+              "end": 350,
+              "quote": "arrival remains 10:00"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "claim_id": "BH-D103#n0",
+          "doc_id": "BH-D103",
+          "role": "correction",
+          "rank": 100,
+          "disposition": null,
+          "establishes": true
+        },
+        {
+          "claim_id": "BH-D101#n0",
+          "doc_id": "BH-D101",
+          "role": "clinical_note",
+          "rank": 80,
+          "disposition": "attended",
+          "establishes": true
+        },
+        {
+          "claim_id": "BH-D102#n0",
+          "doc_id": "BH-D102",
+          "role": "attendance",
+          "rank": 80,
+          "disposition": "attended",
+          "establishes": true
+        },
+        {
+          "claim_id": "BH-D104#n0",
+          "doc_id": "BH-D104",
+          "role": "retransmission",
+          "rank": 20,
+          "disposition": "attended",
+          "establishes": false
+        }
+      ],
+      "decisions": [
+        {
+          "rule": "presence",
+          "text": "Presence = present (attended) per BH-D101 (clinical_note).",
+          "evidence": [
+            {
+              "doc_id": "BH-D101",
+              "line": 10,
+              "start": 855,
+              "end": 967,
+              "quote": "Rowan initially followed the exercise and identified postponing a message to a supervisor as a familiar pattern."
+            }
+          ]
+        },
+        {
+          "rule": "non_therapeutic_time",
+          "text": "Non-therapeutic interval(s) 10:45\u201311:00 excluded from patient minutes.",
+          "evidence": [
+            {
+              "doc_id": "BH-D101",
+              "line": 6,
+              "start": 261,
+              "end": 295,
+              "quote": "Nontherapeutic break: 10:45\u201311:00."
+            }
+          ]
+        }
+      ],
+      "conflicts": [
+        {
+          "field": "departure",
+          "status": "resolved",
+          "kept": {
+            "value": "11:15",
+            "doc_id": "BH-D103",
+            "role": "correction"
+          },
+          "superseded": {
+            "value": "11:30",
+            "doc_id": "BH-D102",
+            "role": "attendance"
+          },
+          "basis": "signed correction BH-D103 explicitly replaces this value",
+          "alt_minutes": 75,
+          "alt_overlap": "would overlap HG-E111 (11:15\u201311:45) by 15 min \u2014 the patient cannot be in both"
+        },
+        {
+          "field": "departure",
+          "status": "resolved",
+          "kept": {
+            "value": "11:15",
+            "doc_id": "BH-D103",
+            "role": "correction"
+          },
+          "superseded": {
+            "value": "11:30",
+            "doc_id": "BH-D104",
+            "role": "retransmission"
+          },
+          "basis": "BH-D104 is a retransmitted copy of an earlier record, not independent evidence; it cannot override BH-D103 (correction)",
+          "alt_minutes": 75,
+          "alt_overlap": "would overlap HG-E111 (11:15\u201311:45) by 15 min \u2014 the patient cannot be in both"
+        }
+      ],
+      "reasons": [
+        {
+          "doc_id": "BH-D101",
+          "line": 10,
+          "start": 1109,
+          "end": 1214,
+          "quote": "The facilitator offered grounding and arranged a same-day individual meeting with the treating clinician."
+        },
+        {
+          "doc_id": "BH-D103",
+          "line": 9,
+          "start": 353,
+          "end": 499,
+          "quote": "During review of the same-day transfer, the original group roster was found to retain the scheduled group closing time in Rowan's departure field."
+        }
+      ]
+    },
+    {
+      "key": "HG-E111",
+      "encounter_id": "HG-E111",
+      "date": "2026-01-19",
+      "service": "individual",
+      "therapy_service": true,
+      "status": "attended",
+      "disposition": "attended",
+      "minutes": {
+        "low": 30,
+        "high": 30,
+        "resolved": true
+      },
+      "present_intervals": "11:15\u201311:45",
+      "scheduled": null,
+      "excluded_intervals": null,
+      "span_minutes": 30,
+      "arrival": null,
+      "departure": null,
+      "candidates": [
+        {
+          "minutes": 30,
+          "intervals": "11:15\u201311:45",
+          "basis": "explicit patient-contact interval(s)",
+          "doc_id": "BH-D105",
+          "claim_id": "BH-D105#n0",
+          "evidence": [
+            {
+              "doc_id": "BH-D105",
+              "line": 6,
+              "start": 172,
+              "end": 200,
+              "quote": "Patient contact: 11:15\u201311:45"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "claim_id": "BH-D105#n0",
+          "doc_id": "BH-D105",
+          "role": "clinical_note",
+          "rank": 80,
+          "disposition": "attended",
+          "establishes": true
+        }
+      ],
+      "decisions": [
+        {
+          "rule": "presence",
+          "text": "Presence = present (attended) per BH-D105 (clinical_note).",
+          "evidence": [
+            {
+              "doc_id": "BH-D105",
+              "line": 11,
+              "start": 793,
+              "end": 935,
+              "quote": "Rowan participated throughout the individual contact and reported that the immediate intensity of anxiety eased enough to discuss a next step."
+            }
+          ]
+        }
+      ],
+      "conflicts": [],
+      "reasons": [
+        {
+          "doc_id": "BH-D105",
+          "line": 9,
+          "start": 254,
+          "end": 381,
+          "quote": "This visit was added because Rowan became anxious during group and needed individual grounding and review of coping strategies."
+        }
+      ]
+    },
+    {
+      "key": "HG-E112",
+      "encounter_id": "HG-E112",
+      "date": "2026-01-21",
+      "service": "individual",
+      "therapy_service": true,
+      "status": "attended",
+      "disposition": "attended",
+      "minutes": {
+        "low": 45,
+        "high": 45,
+        "resolved": true
+      },
+      "present_intervals": "13:00\u201313:20, 13:30\u201313:55",
+      "scheduled": null,
+      "excluded_intervals": "13:20\u201313:30",
+      "span_minutes": 55,
+      "arrival": null,
+      "departure": null,
+      "candidates": [
+        {
+          "minutes": 45,
+          "intervals": "13:00\u201313:20, 13:30\u201313:55",
+          "basis": "explicit patient-contact interval(s)",
+          "doc_id": "BH-D106",
+          "claim_id": "BH-D106#n0",
+          "evidence": [
+            {
+              "doc_id": "BH-D106",
+              "line": 7,
+              "start": 221,
+              "end": 274,
+              "quote": "Patient contact occurred 13:00\u201313:20 and 13:30\u201313:55."
+            }
+          ]
+        },
+        {
+          "minutes": 45,
+          "intervals": "13:00\u201313:20, 13:30\u201313:55",
+          "basis": "platform connection log segments",
+          "doc_id": "BH-D106",
+          "claim_id": "BH-D106#t0s0",
+          "evidence": [
+            {
+              "doc_id": "BH-D106",
+              "line": 17,
+              "start": 1462,
+              "end": 1517,
+              "quote": "HG-A112 | VC-112A | January 21 13:00 | January 21 13:20"
+            },
+            {
+              "doc_id": "BH-D106",
+              "line": 18,
+              "start": 1518,
+              "end": 1573,
+              "quote": "HG-A112 | VC-112B | January 21 13:30 | January 21 13:55"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "claim_id": "BH-D106#n0",
+          "doc_id": "BH-D106",
+          "role": "clinical_note",
+          "rank": 80,
+          "disposition": "attended",
+          "establishes": true
+        },
+        {
+          "claim_id": "BH-D106#t0s0",
+          "doc_id": "BH-D106",
+          "role": "clinical_note",
+          "rank": 80,
+          "disposition": "attended",
+          "establishes": true
+        }
+      ],
+      "decisions": [
+        {
+          "rule": "presence",
+          "text": "Presence = present (attended) per BH-D106 (clinical_note).",
+          "evidence": [
+            {
+              "doc_id": "BH-D106",
+              "line": 9,
+              "start": 509,
+              "end": 620,
+              "quote": "Rowan reported drafting a short message about a possible gradual return to work but stopping before sending it."
+            }
+          ]
+        },
+        {
+          "rule": "non_therapeutic_time",
+          "text": "Non-therapeutic interval(s) 13:20\u201313:30 excluded from patient minutes.",
+          "evidence": [
+            {
+              "doc_id": "BH-D106",
+              "line": 7,
+              "start": 275,
+              "end": 311,
+              "quote": "Connection was lost from 13:20\u201313:30"
+            }
+          ]
+        },
+        {
+          "rule": "corroborated_minutes",
+          "text": "2 independent bases agree on 45 min: BH-D106 (explicit patient-contact interval(s)); BH-D106 (platform connection log segments)"
+        }
+      ],
+      "conflicts": [],
+      "reasons": []
+    },
+    {
+      "key": "HG-E113",
+      "encounter_id": "HG-E113",
+      "date": "2026-01-22",
+      "service": "group",
+      "therapy_service": true,
+      "status": "attended",
+      "disposition": "attended",
+      "minutes": {
+        "low": 45,
+        "high": 45,
+        "resolved": true
+      },
+      "present_intervals": "10:30\u201310:45, 11:00\u201311:30",
+      "scheduled": "10:00\u201311:30",
+      "excluded_intervals": "10:45\u201311:00",
+      "span_minutes": 60,
+      "arrival": "10:30",
+      "departure": "11:30",
+      "candidates": [
+        {
+          "minutes": 45,
+          "intervals": "10:30\u201310:45, 11:00\u201311:30",
+          "basis": "attendance: arrival 10:30, departure 11:30 \u2229 scheduled 10:00\u201311:30 \u2212 excluded 10:45\u201311:00",
+          "doc_id": "BH-D108",
+          "claim_id": null,
+          "evidence": [
+            {
+              "doc_id": "BH-D108",
+              "line": 9,
+              "start": 444,
+              "end": 534,
+              "quote": "January 22 | HG-E113 | Skills group | 10:00\u201311:30 | 10:30 | 11:30 | Attended, late arrival"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "claim_id": "BH-D107#n0",
+          "doc_id": "BH-D107",
+          "role": "clinical_note",
+          "rank": 80,
+          "disposition": "attended",
+          "establishes": true
+        },
+        {
+          "claim_id": "BH-D108#t0r0",
+          "doc_id": "BH-D108",
+          "role": "attendance",
+          "rank": 80,
+          "disposition": "attended_partial",
+          "establishes": true
+        }
+      ],
+      "decisions": [
+        {
+          "rule": "presence",
+          "text": "Presence = present (attended) per BH-D107 (clinical_note).",
+          "evidence": [
+            {
+              "doc_id": "BH-D107",
+              "line": 9,
+              "start": 506,
+              "end": 552,
+              "quote": "Rowan joined the discussion after it had begun"
+            }
+          ]
+        },
+        {
+          "rule": "non_therapeutic_time",
+          "text": "Non-therapeutic interval(s) 10:45\u201311:00 excluded from patient minutes.",
+          "evidence": [
+            {
+              "doc_id": "BH-D107",
+              "line": 8,
+              "start": 246,
+              "end": 279,
+              "quote": "Nontherapeutic break 10:45\u201311:00."
+            }
+          ]
+        }
+      ],
+      "conflicts": [],
+      "reasons": []
+    },
+    {
+      "key": "HG-E114",
+      "encounter_id": "HG-E114",
+      "date": "2026-01-23",
+      "service": "care_coordination",
+      "therapy_service": false,
+      "status": "not_attended",
+      "disposition": "absent",
+      "minutes": {
+        "low": 0,
+        "high": 0,
+        "resolved": true
+      },
+      "present_intervals": null,
+      "scheduled": null,
+      "excluded_intervals": null,
+      "span_minutes": null,
+      "arrival": null,
+      "departure": null,
+      "candidates": [],
+      "sources": [
+        {
+          "claim_id": "BH-D109#n0",
+          "doc_id": "BH-D109",
+          "role": "clinical_note",
+          "rank": 80,
+          "disposition": "absent",
+          "establishes": true
+        }
+      ],
+      "decisions": [
+        {
+          "rule": "presence",
+          "text": "Presence = absent (absent) per BH-D109 (clinical_note).",
+          "evidence": [
+            {
+              "doc_id": "BH-D109",
+              "line": 7,
+              "start": 238,
+              "end": 266,
+              "quote": "Patient participation: None."
+            }
+          ]
+        }
+      ],
+      "conflicts": [],
+      "reasons": []
+    },
+    {
+      "key": "HG-E115",
+      "encounter_id": "HG-E115",
+      "date": "2026-01-26",
+      "service": "individual",
+      "therapy_service": true,
+      "status": "attended",
+      "disposition": "attended",
+      "minutes": {
+        "low": 40,
+        "high": 50,
+        "resolved": false
+      },
+      "present_intervals": "09:00\u201309:50 (BH-D110) or 09:10\u201309:50 (BH-D111)",
+      "scheduled": null,
+      "excluded_intervals": null,
+      "span_minutes": 50,
+      "arrival": null,
+      "departure": null,
+      "candidates": [
+        {
+          "minutes": 50,
+          "intervals": "09:00\u201309:50",
+          "basis": "explicit patient-contact interval(s)",
+          "doc_id": "BH-D110",
+          "claim_id": "BH-D110#n0",
+          "evidence": [
+            {
+              "doc_id": "BH-D110",
+              "line": 7,
+              "start": 241,
+              "end": 303,
+              "quote": "Actual patient psychotherapy contact: 09:00\u201309:50, 50 minutes."
+            }
+          ]
+        },
+        {
+          "minutes": 40,
+          "intervals": "09:10\u201309:50",
+          "basis": "explicit patient-contact interval(s)",
+          "doc_id": "BH-D111",
+          "claim_id": "BH-D111#n0",
+          "evidence": [
+            {
+              "doc_id": "BH-D111",
+              "line": 7,
+              "start": 260,
+              "end": 322,
+              "quote": "Actual patient psychotherapy contact: 09:10\u201309:50, 40 minutes."
+            },
+            {
+              "doc_id": "BH-D111",
+              "line": 10,
+              "start": 513,
+              "end": 581,
+              "quote": "The full patient-contact interval for the encounter was 09:10\u201309:50."
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "claim_id": "BH-D110#n0",
+          "doc_id": "BH-D110",
+          "role": "clinical_note",
+          "rank": 80,
+          "disposition": "attended",
+          "establishes": true
+        },
+        {
+          "claim_id": "BH-D111#n0",
+          "doc_id": "BH-D111",
+          "role": "clinical_note",
+          "rank": 80,
+          "disposition": "attended",
+          "establishes": true
+        }
+      ],
+      "decisions": [
+        {
+          "rule": "presence",
+          "text": "Presence = present (attended) per BH-D110 (clinical_note).",
+          "evidence": [
+            {
+              "doc_id": "BH-D110",
+              "line": 9,
+              "start": 305,
+              "end": 418,
+              "quote": "Rowan described sending a short message to the supervisor and receiving a request to discuss possible next steps."
+            }
+          ]
+        }
+      ],
+      "conflicts": [
+        {
+          "field": "patient_present_minutes",
+          "status": "unresolved",
+          "values": [
+            {
+              "value": 50,
+              "doc_id": "BH-D110",
+              "basis": "explicit patient-contact interval(s)",
+              "intervals": "09:00\u201309:50"
+            },
+            {
+              "value": 40,
+              "doc_id": "BH-D111",
+              "basis": "explicit patient-contact interval(s)",
+              "intervals": "09:10\u201309:50"
+            }
+          ]
+        }
+      ],
+      "reasons": []
+    },
+    {
+      "key": "HG-E116",
+      "encounter_id": "HG-E116",
+      "date": "2026-01-27",
+      "service": "group",
+      "therapy_service": true,
+      "status": "not_attended",
+      "disposition": "no_show",
+      "minutes": {
+        "low": 0,
+        "high": 0,
+        "resolved": true
+      },
+      "present_intervals": null,
+      "scheduled": "10:00\u201311:30",
+      "excluded_intervals": null,
+      "span_minutes": null,
+      "arrival": null,
+      "departure": null,
+      "candidates": [],
+      "sources": [
+        {
+          "claim_id": "BH-D108#t0r1",
+          "doc_id": "BH-D108",
+          "role": "attendance",
+          "rank": 80,
+          "disposition": "no_show",
+          "establishes": true
+        },
+        {
+          "claim_id": "BH-D112#n0",
+          "doc_id": "BH-D112",
+          "role": "draft",
+          "rank": 0,
+          "disposition": "attended",
+          "establishes": false
+        }
+      ],
+      "decisions": [
+        {
+          "rule": "presence",
+          "text": "Presence = absent (no_show) per BH-D108 (attendance).",
+          "evidence": [
+            {
+              "doc_id": "BH-D108",
+              "line": 10,
+              "start": 535,
+              "end": 626,
+              "quote": "January 27 | HG-E116 | Skills group | 10:00\u201311:30 | \u2014 | \u2014 | No show; patient did not attend"
+            },
+            {
+              "doc_id": "BH-D108",
+              "line": 16,
+              "start": 940,
+              "end": 1240,
+              "quote": "January 27 attendance attestation: Final roster confirms Rowan was absent for the entire group. No patient treatment contact occurred. An outreach message inviting the patient to contact scheduling was left after the group; no clinical discussion occurred. Signed: Leah Chen, LCSW, January 27, 11:54."
+            }
+          ]
+        }
+      ],
+      "conflicts": [
+        {
+          "field": "patient_presence",
+          "status": "resolved",
+          "kept": {
+            "value": "absent",
+            "doc_id": "BH-D108",
+            "role": "attendance"
+          },
+          "superseded": {
+            "value": "present",
+            "doc_id": "BH-D112",
+            "role": "draft"
+          },
+          "basis": "BH-D112 is an unsigned template/administrative extract; it cannot establish care"
+        }
+      ],
+      "reasons": []
+    },
+    {
+      "key": "HG-E117",
+      "encounter_id": "HG-E117",
+      "date": "2026-01-28",
+      "service": "individual",
+      "therapy_service": true,
+      "status": "not_attended",
+      "disposition": "cancelled_patient",
+      "minutes": {
+        "low": 0,
+        "high": 0,
+        "resolved": true
+      },
+      "present_intervals": null,
+      "scheduled": "14:00\u201314:45",
+      "excluded_intervals": null,
+      "span_minutes": null,
+      "arrival": null,
+      "departure": null,
+      "candidates": [],
+      "sources": [
+        {
+          "claim_id": "BH-D108#t0r2",
+          "doc_id": "BH-D108",
+          "role": "attendance",
+          "rank": 70,
+          "disposition": "cancelled_patient",
+          "establishes": true
+        }
+      ],
+      "decisions": [
+        {
+          "rule": "presence",
+          "text": "Presence = absent (cancelled_patient) per BH-D108 (attendance).",
+          "evidence": [
+            {
+              "doc_id": "BH-D108",
+              "line": 11,
+              "start": 627,
+              "end": 721,
+              "quote": "January 28 | HG-E117 | Individual | 14:00\u201314:45 | \u2014 | \u2014 | Patient cancelled before appointment"
+            },
+            {
+              "doc_id": "BH-D108",
+              "line": 18,
+              "start": 1242,
+              "end": 1532,
+              "quote": "January 28 scheduling entry: Cancellation received from patient January 28, 08:12. Rowan reported a personal scheduling conflict. Appointment HG-E117 was cancelled before the scheduled start; no replacement appointment was booked within January 2026. Entered by Ana Reed, January 28, 08:18."
+            }
+          ]
+        }
+      ],
+      "conflicts": [],
+      "reasons": []
+    },
+    {
+      "key": "HG-E118",
+      "encounter_id": "HG-E118",
+      "date": "2026-01-29",
+      "service": "group",
+      "therapy_service": true,
+      "status": "attended",
+      "disposition": "attended",
+      "minutes": {
+        "low": 75,
+        "high": 75,
+        "resolved": true
+      },
+      "present_intervals": "10:00\u201310:45, 11:00\u201311:30",
+      "scheduled": "10:00\u201311:30",
+      "excluded_intervals": "10:45\u201311:00",
+      "span_minutes": 90,
+      "arrival": "10:00",
+      "departure": "11:30",
+      "candidates": [
+        {
+          "minutes": 75,
+          "intervals": "10:00\u201310:45, 11:00\u201311:30",
+          "basis": "attendance: arrival 10:00, departure 11:30 \u2229 scheduled 10:00\u201311:30 \u2212 excluded 10:45\u201311:00",
+          "doc_id": "BH-D108",
+          "claim_id": null,
+          "evidence": [
+            {
+              "doc_id": "BH-D108",
+              "line": 12,
+              "start": 722,
+              "end": 798,
+              "quote": "January 29 | HG-E118 | Skills group | 10:00\u201311:30 | 10:00 | 11:30 | Attended"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "claim_id": "BH-D107#n1",
+          "doc_id": "BH-D107",
+          "role": "clinical_note",
+          "rank": 80,
+          "disposition": "attended",
+          "establishes": true
+        },
+        {
+          "claim_id": "BH-D108#t0r3",
+          "doc_id": "BH-D108",
+          "role": "attendance",
+          "rank": 80,
+          "disposition": "attended",
+          "establishes": true
+        }
+      ],
+      "decisions": [
+        {
+          "rule": "presence",
+          "text": "Presence = present (attended) per BH-D107 (clinical_note).",
+          "evidence": [
+            {
+              "doc_id": "BH-D107",
+              "line": 14,
+              "start": 1222,
+              "end": 1301,
+              "quote": "Rowan reported opening the work calendar but delaying a follow-up conversation."
+            }
+          ]
+        },
+        {
+          "rule": "non_therapeutic_time",
+          "text": "Non-therapeutic interval(s) 10:45\u201311:00 excluded from patient minutes.",
+          "evidence": [
+            {
+              "doc_id": "BH-D107",
+              "line": 13,
+              "start": 1007,
+              "end": 1040,
+              "quote": "Nontherapeutic break 10:45\u201311:00."
+            }
+          ]
+        }
+      ],
+      "conflicts": [],
+      "reasons": []
+    },
+    {
+      "key": "HG-E119",
+      "encounter_id": "HG-E119",
+      "date": "2026-01-30",
+      "service": "family",
+      "therapy_service": true,
+      "status": "attended",
+      "disposition": "attended",
+      "minutes": {
+        "low": 30,
+        "high": 30,
+        "resolved": true
+      },
+      "present_intervals": "13:15\u201313:45",
+      "scheduled": null,
+      "excluded_intervals": "13:00\u201313:15",
+      "span_minutes": 30,
+      "arrival": null,
+      "departure": null,
+      "candidates": [
+        {
+          "minutes": 30,
+          "intervals": "13:15\u201313:45",
+          "basis": "explicit patient-contact interval(s)",
+          "doc_id": "BH-D113",
+          "claim_id": "BH-D113#n0",
+          "evidence": [
+            {
+              "doc_id": "BH-D113",
+              "line": 7,
+              "start": 278,
+              "end": 330,
+              "quote": "Rowan present with partner: 13:15\u201313:45, 30 minutes."
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "claim_id": "BH-D113#n0",
+          "doc_id": "BH-D113",
+          "role": "clinical_note",
+          "rank": 80,
+          "disposition": "attended",
+          "establishes": true
+        }
+      ],
+      "decisions": [
+        {
+          "rule": "presence",
+          "text": "Presence = present (attended) per BH-D113 (clinical_note).",
+          "evidence": [
+            {
+              "doc_id": "BH-D113",
+              "line": 11,
+              "start": 669,
+              "end": 739,
+              "quote": "Rowan joined at 13:15 and participated through the end of the session."
+            }
+          ]
+        },
+        {
+          "rule": "patient_absent_segment",
+          "text": "Segment(s) 13:00\u201313:15 without the patient excluded.",
+          "evidence": [
+            {
+              "doc_id": "BH-D113",
+              "line": 7,
+              "start": 251,
+              "end": 277,
+              "quote": "Partner only: 13:00\u201313:15."
+            }
+          ]
+        }
+      ],
+      "conflicts": [],
+      "reasons": []
+    },
+    {
+      "key": "HG-E120",
+      "encounter_id": "HG-E120",
+      "date": "2026-01-30",
+      "service": "medication_management",
+      "therapy_service": false,
+      "status": "attended",
+      "disposition": "attended",
+      "minutes": {
+        "low": 20,
+        "high": 20,
+        "resolved": true
+      },
+      "present_intervals": null,
+      "scheduled": null,
+      "excluded_intervals": null,
+      "span_minutes": null,
+      "arrival": null,
+      "departure": null,
+      "candidates": [
+        {
+          "minutes": 20,
+          "intervals": null,
+          "basis": "stated patient-present minutes (no interval)",
+          "doc_id": "BH-D114",
+          "claim_id": "BH-D114#n0",
+          "evidence": [
+            {
+              "doc_id": "BH-D114",
+              "line": 5,
+              "start": 173,
+              "end": 194,
+              "quote": "Completed, 20 minutes"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "claim_id": "BH-D114#n0",
+          "doc_id": "BH-D114",
+          "role": "clinical_note",
+          "rank": 80,
+          "disposition": "attended",
+          "establishes": true
+        }
+      ],
+      "decisions": [
+        {
+          "rule": "presence",
+          "text": "Presence = present (attended) per BH-D114 (clinical_note).",
+          "evidence": [
+            {
+              "doc_id": "BH-D114",
+              "line": 8,
+              "start": 326,
+              "end": 419,
+              "quote": "Rowan reported taking the medication as prescribed and did not describe a new adverse effect."
+            }
+          ]
+        }
+      ],
+      "conflicts": [],
+      "reasons": []
+    }
+  ],
+  "measures": [
+    {
+      "assessment_key": "PHQ-9|2026-01-05|18",
+      "instrument": "PHQ-9",
+      "score": 18,
+      "completed": "2026-01-05",
+      "form_id": null,
+      "items": {},
+      "severity_label": "moderately severe",
+      "severity_reference": "Kroenke, Spitzer & Williams (2001), J Gen Intern Med 16:606\u2013613 (external reference; severity labels are not taken from the record)",
+      "primary_source": "BH-D002",
+      "copies": [],
+      "conflict": null,
+      "evidence": [
+        {
+          "doc_id": "BH-D002",
+          "line": 15,
+          "start": 1434,
+          "end": 1448,
+          "quote": "total score 18"
+        },
+        {
+          "doc_id": "BH-D002",
+          "line": 15,
+          "start": 1422,
+          "end": 1432,
+          "quote": "2026-01-05"
+        }
+      ]
+    },
+    {
+      "assessment_key": "PHQ-9|HG-Q116",
+      "instrument": "PHQ-9",
+      "score": 14,
+      "completed": "2026-01-16",
+      "form_id": "HG-Q116",
+      "items": {},
+      "severity_label": "moderate",
+      "severity_reference": "Kroenke, Spitzer & Williams (2001), J Gen Intern Med 16:606\u2013613 (external reference; severity labels are not taken from the record)",
+      "primary_source": "BH-D013",
+      "copies": [
+        {
+          "doc_id": "BH-D014",
+          "derived_copy": true
+        }
+      ],
+      "conflict": null,
+      "evidence": [
+        {
+          "doc_id": "BH-D013",
+          "line": 8,
+          "start": 285,
+          "end": 300,
+          "quote": "Total score: 14"
+        },
+        {
+          "doc_id": "BH-D014",
+          "line": 13,
+          "start": 572,
+          "end": 615,
+          "quote": "PHQ-9   | 14     | 2026-01-16     | HG-Q116"
+        },
+        {
+          "doc_id": "BH-D013",
+          "line": 7,
+          "start": 261,
+          "end": 271,
+          "quote": "2026-01-16"
+        }
+      ]
+    },
+    {
+      "assessment_key": "PHQ-9|2026-01-30|10",
+      "instrument": "PHQ-9",
+      "score": 10,
+      "completed": "2026-01-30",
+      "form_id": null,
+      "items": {
+        "item 9": 0
+      },
+      "severity_label": "moderate",
+      "severity_reference": "Kroenke, Spitzer & Williams (2001), J Gen Intern Med 16:606\u2013613 (external reference; severity labels are not taken from the record)",
+      "primary_source": "BH-D115",
+      "copies": [],
+      "conflict": null,
+      "evidence": [
+        {
+          "doc_id": "BH-D115",
+          "line": 6,
+          "start": 185,
+          "end": 200,
+          "quote": "PHQ-9 total: 10"
+        },
+        {
+          "doc_id": "BH-D115",
+          "line": 5,
+          "start": 161,
+          "end": 177,
+          "quote": "January 30, 2026"
+        }
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "date": "2026-01-05",
+      "domains": [
+        "mood",
+        "sleep",
+        "function"
+      ],
+      "reporter": "clinician",
+      "change_cue": true,
+      "ev": {
+        "doc_id": "BH-D002",
+        "line": 11,
+        "start": 378,
+        "end": 534,
+        "quote": "Reason for care: Rowan describes several weeks of low mood, reduced interest in usual activities, fragmented sleep, and difficulty beginning ordinary tasks."
+      },
+      "doc_id": "BH-D002"
+    },
+    {
+      "date": "2026-01-05",
+      "domains": [
+        "function"
+      ],
+      "reporter": "clinician",
+      "change_cue": true,
+      "ev": {
+        "doc_id": "BH-D002",
+        "line": 11,
+        "start": 611,
+        "end": 735,
+        "quote": "Rowan has been postponing email replies, avoiding conversations about the return date, and spending more time alone at home."
+      },
+      "doc_id": "BH-D002"
+    },
+    {
+      "date": "2026-01-05",
+      "domains": [
+        "function"
+      ],
+      "reporter": "clinician",
+      "change_cue": false,
+      "ev": {
+        "doc_id": "BH-D002",
+        "line": 11,
+        "start": 736,
+        "end": 803,
+        "quote": "They want a routine that makes the work transition feel manageable."
+      },
+      "doc_id": "BH-D002"
+    },
+    {
+      "date": "2026-01-05",
+      "domains": [
+        "mood"
+      ],
+      "reporter": "clinician",
+      "change_cue": false,
+      "ev": {
+        "doc_id": "BH-D002",
+        "line": 13,
+        "start": 1023,
+        "end": 1109,
+        "quote": "Affect was subdued but responsive, especially when discussing their partner's support."
+      },
+      "doc_id": "BH-D002"
+    },
+    {
+      "date": "2026-01-05",
+      "domains": [
+        "sleep"
+      ],
+      "reporter": "clinician",
+      "change_cue": false,
+      "ev": {
+        "doc_id": "BH-D002",
+        "line": 13,
+        "start": 1110,
+        "end": 1184,
+        "quote": "Rowan described waking in the night and then checking the time repeatedly."
+      },
+      "doc_id": "BH-D002"
+    },
+    {
+      "date": "2026-01-05",
+      "domains": [
+        "safety"
+      ],
+      "reporter": "clinician",
+      "change_cue": false,
+      "ev": {
+        "doc_id": "BH-D002",
+        "line": 13,
+        "start": 1240,
+        "end": 1304,
+        "quote": "No immediate safety concern was identified in today's assessment"
+      },
+      "doc_id": "BH-D002"
+    },
+    {
+      "date": "2026-01-05",
+      "domains": [
+        "sleep"
+      ],
+      "reporter": "clinician",
+      "change_cue": false,
+      "ev": {
+        "doc_id": "BH-D002",
+        "line": 15,
+        "start": 1587,
+        "end": 1667,
+        "quote": "The score was reviewed alongside Rowan's account of sleep and daily functioning."
+      },
+      "doc_id": "BH-D002"
+    },
+    {
+      "date": "2026-01-06",
+      "domains": [
+        "function"
+      ],
+      "reporter": "clinician",
+      "change_cue": false,
+      "ev": {
+        "doc_id": "BH-D004",
+        "line": 14,
+        "start": 989,
+        "end": 1086,
+        "quote": "Rowan was quiet initially and responded when invited to identify a situation involving avoidance."
+      },
+      "doc_id": "BH-D004"
+    },
+    {
+      "date": "2026-01-06",
+      "domains": [
+        "function"
+      ],
+      "reporter": "clinician",
+      "change_cue": false,
+      "ev": {
+        "doc_id": "BH-D004",
+        "line": 14,
+        "start": 1087,
+        "end": 1192,
+        "quote": "They described delaying a reply to a work message because they feared being asked for a firm return date."
+      },
+      "doc_id": "BH-D004"
+    },
+    {
+      "date": "2026-01-06",
+      "domains": [
+        "function"
+      ],
+      "reporter": "clinician",
+      "change_cue": false,
+      "ev": {
+        "doc_id": "BH-D004",
+        "line": 14,
+        "start": 1193,
+        "end": 1318,
+        "quote": "Rowan practiced a breathing exercise and selected reading the message before deciding how to respond as a possible next step."
+      },
+      "doc_id": "BH-D004"
+    },
+    {
+      "date": "2026-01-09",
+      "domains": [
+        "function"
+      ],
+      "reporter": "clinician",
+      "change_cue": false,
+      "ev": {
+        "doc_id": "BH-D007",
+        "line": 12,
+        "start": 437,
+        "end": 531,
+        "quote": "The appointment focused on patterns of support at home as Rowan attempts to rebuild a routine."
+      },
+      "doc_id": "BH-D007"
+    },
+    {
+      "date": "2026-01-09",
+      "domains": [
+        "anxiety"
+      ],
+      "reporter": "clinician",
+      "change_cue": false,
+      "ev": {
+        "doc_id": "BH-D007",
+        "line": 12,
+        "start": 619,
+        "end": 691,
+        "quote": "Casey described worry that giving Rowan space might leave them isolated."
+      },
+      "doc_id": "BH-D007"
+    },
+    {
+      "date": "2026-01-09",
+      "domains": [
+        "function"
+      ],
+      "reporter": "clinician",
+      "change_cue": true,
+      "ev": {
+        "doc_id": "BH-D007",
+        "line": 16,
+        "start": 1228,
+        "end": 1355,
+        "quote": "They became more animated when describing a shared evening walk and identified this as support that did not feel like pressure."
+      },
+      "doc_id": "BH-D007"
+    },
+    {
+      "date": "2026-01-09",
+      "domains": [
+        "function"
+      ],
+      "reporter": "clinician",
+      "change_cue": false,
+      "ev": {
+        "doc_id": "BH-D008",
+        "line": 15,
+        "start": 1224,
+        "end": 1338,
+        "quote": "The couple selected an evening walk as an activity they could share without making it a discussion about progress."
+      },
+      "doc_id": "BH-D008"
+    },
+    {
+      "date": "2026-01-09",
+      "domains": [
+        "function"
+      ],
+      "reporter": "clinician",
+      "change_cue": true,
+      "ev": {
+        "doc_id": "BH-D008",
+        "line": 15,
+        "start": 1339,
+        "end": 1418,
+        "quote": "Rowan said this felt more acceptable than a lengthy review of unfinished tasks."
+      },
+      "doc_id": "BH-D008"
+    },
+    {
+      "date": "2026-01-12",
+      "domains": [
+        "function"
+      ],
+      "reporter": "clinician",
+      "change_cue": true,
+      "ev": {
+        "doc_id": "BH-D009",
+        "line": 14,
+        "start": 906,
+        "end": 972,
+        "quote": "Rowan contributed an example about leaving work messages unopened."
+      },
+      "doc_id": "BH-D009"
+    },
+    {
+      "date": "2026-01-12",
+      "domains": [
+        "function"
+      ],
+      "reporter": "clinician",
+      "change_cue": true,
+      "ev": {
+        "doc_id": "BH-D009",
+        "line": 14,
+        "start": 973,
+        "end": 1071,
+        "quote": "They identified looking at one message as a lower step than replying to every outstanding message."
+      },
+      "doc_id": "BH-D009"
+    },
+    {
+      "date": "2026-01-12",
+      "domains": [
+        "anxiety",
+        "function"
+      ],
+      "reporter": "clinician",
+      "change_cue": true,
+      "ev": {
+        "doc_id": "BH-D009",
+        "line": 14,
+        "start": 1072,
+        "end": 1200,
+        "quote": "They also described taking a walk with Casey over the weekend and noted that it helped the evening feel less dominated by worry."
+      },
+      "doc_id": "BH-D009"
+    },
+    {
+      "date": "2026-01-13",
+      "domains": [
+        "sleep"
+      ],
+      "reporter": "clinician",
+      "change_cue": true,
+      "ev": {
+        "doc_id": "BH-D010",
+        "line": 11,
+        "start": 507,
+        "end": 574,
+        "quote": "Rowan reported continuing sleep interruption and daytime tiredness."
+      },
+      "doc_id": "BH-D010"
+    },
+    {
+      "date": "2026-01-13",
+      "domains": [
+        "mood",
+        "function"
+      ],
+      "reporter": "clinician",
+      "change_cue": true,
+      "ev": {
+        "doc_id": "BH-D010",
+        "line": 11,
+        "start": 575,
+        "end": 698,
+        "quote": "They described mood as somewhat less heavy on days with a planned activity but remained concerned about work communication."
+      },
+      "doc_id": "BH-D010"
+    },
+    {
+      "date": "2026-01-13",
+      "domains": [
+        "function"
+      ],
+      "reporter": "clinician",
+      "change_cue": true,
+      "ev": {
+        "doc_id": "BH-D010",
+        "line": 17,
+        "start": 1597,
+        "end": 1706,
+        "quote": "Rowan was directed to bring activity and communication concerns to the treating therapist for continued work."
+      },
+      "doc_id": "BH-D010"
+    },
+    {
+      "date": "2026-01-14",
+      "domains": [
+        "function"
+      ],
+      "reporter": "clinician",
+      "change_cue": false,
+      "ev": {
+        "doc_id": "BH-D011",
+        "line": 11,
+        "start": 357,
+        "end": 508,
+        "quote": "Rowan reported completing several small activities since the prior individual appointment, including opening a work message and taking two short walks."
+      },
+      "doc_id": "BH-D011"
+    },
+    {
+      "date": "2026-01-14",
+      "domains": [
+        "function"
+      ],
+      "reporter": "clinician",
+      "change_cue": true,
+      "ev": {
+        "doc_id": "BH-D011",
+        "line": 11,
+        "start": 509,
+        "end": 615,
+        "quote": "They have not yet replied to the message and continue to imagine being asked questions they cannot answer."
+      },
+      "doc_id": "BH-D011"
+    },
+    {
+      "date": "2026-01-14",
+      "domains": [
+        "anxiety",
+        "function"
+      ],
+      "reporter": "clinician",
+      "change_cue": true,
+      "ev": {
+        "doc_id": "BH-D011",
+        "line": 13,
+        "start": 1067,
+        "end": 1156,
+        "quote": "Rowan noticed physical tension during the rehearsal but was able to remain with the task."
+      },
+      "doc_id": "BH-D011"
+    },
+    {
+      "date": "2026-01-14",
+      "domains": [
+        "anxiety",
+        "function"
+      ],
+      "reporter": "clinician",
+      "change_cue": true,
+      "ev": {
+        "doc_id": "BH-D011",
+        "line": 13,
+        "start": 1157,
+        "end": 1269,
+        "quote": "They said the message seemed less overwhelming when it did not need to solve the entire return-to-work question."
+      },
+      "doc_id": "BH-D011"
+    },
+    {
+      "date": "2026-01-16",
+      "domains": [
+        "function"
+      ],
+      "reporter": "collateral",
+      "change_cue": true,
+      "ev": {
+        "doc_id": "BH-D012",
+        "line": 13,
+        "start": 683,
+        "end": 797,
+        "quote": "Casey reported that Rowan had been getting out for short walks and seemed more willing to discuss the coming week."
+      },
+      "doc_id": "BH-D012"
+    },
+    {
+      "date": "2026-01-16",
+      "domains": [
+        "function"
+      ],
+      "reporter": "collateral",
+      "change_cue": false,
+      "ev": {
+        "doc_id": "BH-D012",
+        "line": 15,
+        "start": 1231,
+        "end": 1324,
+        "quote": "We discussed preserving Rowan's ownership of tasks while keeping practical support available."
+      },
+      "doc_id": "BH-D012"
+    },
+    {
+      "date": "2026-01-16",
+      "domains": [
+        "sleep"
+      ],
+      "reporter": "measure_review",
+      "change_cue": false,
+      "ev": {
+        "doc_id": "BH-D013",
+        "line": 11,
+        "start": 612,
+        "end": 655,
+        "quote": "Rowan also described sleep as inconsistent."
+      },
+      "doc_id": "BH-D013"
+    },
+    {
+      "date": "2026-01-16",
+      "domains": [
+        "function"
+      ],
+      "reporter": "measure_review",
+      "change_cue": false,
+      "ev": {
+        "doc_id": "BH-D013",
+        "line": 13,
+        "start": 946,
+        "end": 1057,
+        "quote": "Rowan has attempted small activities and communication practice but has not yet established a reliable routine."
+      },
+      "doc_id": "BH-D013"
+    },
+    {
+      "date": "2026-01-19",
+      "domains": [
+        "function"
+      ],
+      "reporter": "clinician",
+      "change_cue": false,
+      "ev": {
+        "doc_id": "BH-D101",
+        "line": 8,
+        "start": 743,
+        "end": 853,
+        "quote": "there was no facilitated discussion, assigned therapeutic activity, or patient treatment during that interval."
+      },
+      "doc_id": "BH-D101"
+    },
+    {
+      "date": "2026-01-19",
+      "domains": [
+        "function"
+      ],
+      "reporter": "clinician",
+      "change_cue": false,
+      "ev": {
+        "doc_id": "BH-D101",
+        "line": 10,
+        "start": 855,
+        "end": 967,
+        "quote": "Rowan initially followed the exercise and identified postponing a message to a supervisor as a familiar pattern."
+      },
+      "doc_id": "BH-D101"
+    },
+    {
+      "date": "2026-01-19",
+      "domains": [
+        "anxiety"
+      ],
+      "reporter": "clinician",
+      "change_cue": false,
+      "ev": {
+        "doc_id": "BH-D101",
+        "line": 10,
+        "start": 968,
+        "end": 1108,
+        "quote": "When discussion turned to returning to the workplace, Rowan became visibly tense and said the amount of discussion felt difficult to manage."
+      },
+      "doc_id": "BH-D101"
+    },
+    {
+      "date": "2026-01-19",
+      "domains": [
+        "function"
+      ],
+      "reporter": "clinician",
+      "change_cue": false,
+      "ev": {
+        "doc_id": "BH-D101",
+        "line": 12,
+        "start": 1361,
+        "end": 1583,
+        "quote": "Coordinate with the individual clinician regarding the group experience so that future attendance can be supported without assuming that participation in a group exercise reflects completion of the patient's own work task."
+      },
+      "doc_id": "BH-D101"
+    },
+    {
+      "date": "2026-01-19",
+      "domains": [
+        "anxiety"
+      ],
+      "reporter": "clinician",
+      "change_cue": false,
+      "ev": {
+        "doc_id": "BH-D105",
+        "line": 9,
+        "start": 254,
+        "end": 381,
+        "quote": "This visit was added because Rowan became anxious during group and needed individual grounding and review of coping strategies."
+      },
+      "doc_id": "BH-D105"
+    },
+    {
+      "date": "2026-01-19",
+      "domains": [
+        "anxiety",
+        "function"
+      ],
+      "reporter": "clinician",
+      "change_cue": false,
+      "ev": {
+        "doc_id": "BH-D105",
+        "line": 9,
+        "start": 423,
+        "end": 584,
+        "quote": "The patient described feeling overwhelmed when other members discussed workplace demands and worried that returning to work would expose difficulties keeping up."
+      },
+      "doc_id": "BH-D105"
+    },
+    {
+      "date": "2026-01-19",
+      "domains": [
+        "anxiety"
+      ],
+      "reporter": "clinician",
+      "change_cue": false,
+      "ev": {
+        "doc_id": "BH-D105",
+        "line": 9,
+        "start": 585,
+        "end": 695,
+        "quote": "Rowan was able to identify muscle tension, rapid breathing, and an urge to leave as early signs of activation."
+      },
+      "doc_id": "BH-D105"
+    },
+    {
+      "date": "2026-01-19",
+      "domains": [
+        "anxiety"
+      ],
+      "reporter": "clinician",
+      "change_cue": false,
+      "ev": {
+        "doc_id": "BH-D105",
+        "line": 11,
+        "start": 793,
+        "end": 935,
+        "quote": "Rowan participated throughout the individual contact and reported that the immediate intensity of anxiety eased enough to discuss a next step."
+      },
+      "doc_id": "BH-D105"
+    },
+    {
+      "date": "2026-01-19",
+      "domains": [
+        "safety"
+      ],
+      "reporter": "clinician",
+      "change_cue": true,
+      "ev": {
+        "doc_id": "BH-D105",
+        "line": 13,
+        "start": 1180,
+        "end": 1283,
+        "quote": "Rowan denied current suicidal thoughts and remained future oriented in discussing the next appointment."
+      },
+      "doc_id": "BH-D105"
+    },
+    {
+      "date": "2026-01-19",
+      "domains": [
+        "safety"
+      ],
+      "reporter": "clinician",
+      "change_cue": false,
+      "ev": {
+        "doc_id": "BH-D105",
+        "line": 13,
+        "start": 1284,
+        "end": 1343,
+        "quote": "No acute safety concern was identified during this contact."
+      },
+      "doc_id": "BH-D105"
+    },
+    {
+      "date": "2026-01-21",
+      "domains": [
+        "function"
+      ],
+      "reporter": "clinician",
+      "change_cue": false,
+      "ev": {
+        "doc_id": "BH-D106",
+        "line": 9,
+        "start": 509,
+        "end": 620,
+        "quote": "Rowan reported drafting a short message about a possible gradual return to work but stopping before sending it."
+      },
+      "doc_id": "BH-D106"
+    },
+    {
+      "date": "2026-01-21",
+      "domains": [
+        "function"
+      ],
+      "reporter": "clinician",
+      "change_cue": false,
+      "ev": {
+        "doc_id": "BH-D106",
+        "line": 9,
+        "start": 745,
+        "end": 840,
+        "quote": "The patient identified checking the draft repeatedly as another way the task was being delayed."
+      },
+      "doc_id": "BH-D106"
+    },
+    {
+      "date": "2026-01-21",
+      "domains": [
+        "sleep"
+      ],
+      "reporter": "clinician",
+      "change_cue": true,
+      "ev": {
+        "doc_id": "BH-D106",
+        "line": 11,
+        "start": 1011,
+        "end": 1100,
+        "quote": "Rowan described one night of improved sleep followed by a night of prolonged wakefulness."
+      },
+      "doc_id": "BH-D106"
+    },
+    {
+      "date": "2026-01-21",
+      "domains": [
+        "function"
+      ],
+      "reporter": "clinician",
+      "change_cue": false,
+      "ev": {
+        "doc_id": "BH-D106",
+        "line": 11,
+        "start": 1163,
+        "end": 1217,
+        "quote": "Rowan was engaged and able to restate the agreed task."
+      },
+      "doc_id": "BH-D106"
+    },
+    {
+      "date": "2026-01-21",
+      "domains": [
+        "safety"
+      ],
+      "reporter": "clinician",
+      "change_cue": false,
+      "ev": {
+        "doc_id": "BH-D106",
+        "line": 11,
+        "start": 1218,
+        "end": 1256,
+        "quote": "No urgent safety concern was reported."
+      },
+      "doc_id": "BH-D106"
+    },
+    {
+      "date": "2026-01-22",
+      "domains": [
+        "anxiety",
+        "function"
+      ],
+      "reporter": "clinician",
+      "change_cue": false,
+      "ev": {
+        "doc_id": "BH-D107",
+        "line": 9,
+        "start": 614,
+        "end": 741,
+        "quote": "Rowan used opening a work calendar as an example and described concern that seeing outstanding items would become overwhelming."
+      },
+      "doc_id": "BH-D107"
+    },
+    {
+      "date": "2026-01-22",
+      "domains": [
+        "function"
+      ],
+      "reporter": "clinician",
+      "change_cue": false,
+      "ev": {
+        "doc_id": "BH-D107",
+        "line": 14,
+        "start": 1222,
+        "end": 1301,
+        "quote": "Rowan reported opening the work calendar but delaying a follow-up conversation."
+      },
+      "doc_id": "BH-D107"
+    },
+    {
+      "date": "2026-01-26",
+      "domains": [
+        "function"
+      ],
+      "reporter": "clinician",
+      "change_cue": false,
+      "ev": {
+        "doc_id": "BH-D110",
+        "line": 9,
+        "start": 305,
+        "end": 418,
+        "quote": "Rowan described sending a short message to the supervisor and receiving a request to discuss possible next steps."
+      },
+      "doc_id": "BH-D110"
+    },
+    {
+      "date": "2026-01-26",
+      "domains": [
+        "anxiety"
+      ],
+      "reporter": "clinician",
+      "change_cue": true,
+      "ev": {
+        "doc_id": "BH-D110",
+        "line": 9,
+        "start": 419,
+        "end": 551,
+        "quote": "The reply reduced one uncertainty but also brought up worry about being asked for commitments the patient might not be able to meet."
+      },
+      "doc_id": "BH-D110"
+    },
+    {
+      "date": "2026-01-26",
+      "domains": [
+        "function"
+      ],
+      "reporter": "clinician",
+      "change_cue": true,
+      "ev": {
+        "doc_id": "BH-D110",
+        "line": 9,
+        "start": 552,
+        "end": 617,
+        "quote": "Rowan continued to postpone choosing a time for the conversation."
+      },
+      "doc_id": "BH-D110"
+    },
+    {
+      "date": "2026-01-26",
+      "domains": [
+        "function"
+      ],
+      "reporter": "clinician",
+      "change_cue": true,
+      "ev": {
+        "doc_id": "BH-D110",
+        "line": 13,
+        "start": 1154,
+        "end": 1267,
+        "quote": "The patient remained attentive and collaborative, although hesitant about completing the task outside the office."
+      },
+      "doc_id": "BH-D110"
+    },
+    {
+      "date": "2026-01-26",
+      "domains": [
+        "safety"
+      ],
+      "reporter": "clinician",
+      "change_cue": false,
+      "ev": {
+        "doc_id": "BH-D110",
+        "line": 13,
+        "start": 1268,
+        "end": 1310,
+        "quote": "No current suicidal ideation was reported."
+      },
+      "doc_id": "BH-D110"
+    },
+    {
+      "date": "2026-01-26",
+      "domains": [
+        "anxiety"
+      ],
+      "reporter": "clinician",
+      "change_cue": false,
+      "ev": {
+        "doc_id": "BH-D111",
+        "line": 10,
+        "start": 678,
+        "end": 766,
+        "quote": "The patient anticipated becoming overwhelmed if several work issues were raised at once."
+      },
+      "doc_id": "BH-D111"
+    },
+    {
+      "date": "2026-01-26",
+      "domains": [
+        "function"
+      ],
+      "reporter": "clinician",
+      "change_cue": true,
+      "ev": {
+        "doc_id": "BH-D111",
+        "line": 12,
+        "start": 899,
+        "end": 997,
+        "quote": "Rowan recognized a tendency to keep editing a message after the essential point was already clear."
+      },
+      "doc_id": "BH-D111"
+    },
+    {
+      "date": "2026-01-26",
+      "domains": [
+        "anxiety"
+      ],
+      "reporter": "clinician",
+      "change_cue": false,
+      "ev": {
+        "doc_id": "BH-D111",
+        "line": 12,
+        "start": 998,
+        "end": 1137,
+        "quote": "I supported a grounding exercise using contact with the chair and feet on the floor, then helped the patient return to the planned wording."
+      },
+      "doc_id": "BH-D111"
+    },
+    {
+      "date": "2026-01-26",
+      "domains": [
+        "anxiety"
+      ],
+      "reporter": "clinician",
+      "change_cue": true,
+      "ev": {
+        "doc_id": "BH-D111",
+        "line": 12,
+        "start": 1138,
+        "end": 1254,
+        "quote": "The patient could use the cue during the rehearsal but remained uncertain about using it independently when anxious."
+      },
+      "doc_id": "BH-D111"
+    },
+    {
+      "date": "2026-01-26",
+      "domains": [
+        "function"
+      ],
+      "reporter": "clinician",
+      "change_cue": false,
+      "ev": {
+        "doc_id": "BH-D111",
+        "line": 14,
+        "start": 1469,
+        "end": 1561,
+        "quote": "Rowan was engaged with the treatment team and described a wish to resume a steadier routine."
+      },
+      "doc_id": "BH-D111"
+    },
+    {
+      "date": "2026-01-30",
+      "domains": [
+        "function"
+      ],
+      "reporter": "clinician",
+      "change_cue": false,
+      "ev": {
+        "doc_id": "BH-D113",
+        "line": 11,
+        "start": 740,
+        "end": 901,
+        "quote": "Together, they identified a recurring pattern in which a reminder about contacting work led to a lengthy discussion, followed by Rowan withdrawing from the task."
+      },
+      "doc_id": "BH-D113"
+    },
+    {
+      "date": "2026-01-30",
+      "domains": [
+        "anxiety"
+      ],
+      "reporter": "clinician",
+      "change_cue": false,
+      "ev": {
+        "doc_id": "BH-D113",
+        "line": 11,
+        "start": 1020,
+        "end": 1116,
+        "quote": "Rowan practiced requesting a specific kind of help and naming when a reminder felt overwhelming."
+      },
+      "doc_id": "BH-D113"
+    },
+    {
+      "date": "2026-01-30",
+      "domains": [
+        "anxiety"
+      ],
+      "reporter": "clinician",
+      "change_cue": true,
+      "ev": {
+        "doc_id": "BH-D113",
+        "line": 13,
+        "start": 1238,
+        "end": 1331,
+        "quote": "Rowan remained anxious about the work conversation but could explain the intended first step."
+      },
+      "doc_id": "BH-D113"
+    },
+    {
+      "date": "2026-01-30",
+      "domains": [
+        "safety"
+      ],
+      "reporter": "clinician",
+      "change_cue": false,
+      "ev": {
+        "doc_id": "BH-D114",
+        "line": 10,
+        "start": 755,
+        "end": 800,
+        "quote": "The patient denied current suicidal thoughts."
+      },
+      "doc_id": "BH-D114"
+    },
+    {
+      "date": "2026-01-30",
+      "domains": [
+        "safety"
+      ],
+      "reporter": "clinician",
+      "change_cue": false,
+      "ev": {
+        "doc_id": "BH-D114",
+        "line": 10,
+        "start": 801,
+        "end": 849,
+        "quote": "No new acute safety issue emerged in this visit."
+      },
+      "doc_id": "BH-D114"
+    },
+    {
+      "date": "2026-01-30",
+      "domains": [
+        "mood",
+        "sleep",
+        "function"
+      ],
+      "reporter": "measure_review",
+      "change_cue": true,
+      "ev": {
+        "doc_id": "BH-D115",
+        "line": 8,
+        "start": 282,
+        "end": 435,
+        "quote": "The patient continued to endorse sleep difficulty and trouble sustaining usual activities, with fewer days of pervasive low mood than reported at intake."
+      },
+      "doc_id": "BH-D115"
+    },
+    {
+      "date": "2026-01-30",
+      "domains": [
+        "function"
+      ],
+      "reporter": "measure_review",
+      "change_cue": true,
+      "ev": {
+        "doc_id": "BH-D115",
+        "line": 10,
+        "start": 540,
+        "end": 687,
+        "quote": "Clinician review, January 30: Rowan shows partial improvement, with persistent avoidance and meaningful functional impact around returning to work."
+      },
+      "doc_id": "BH-D115"
+    },
+    {
+      "date": "2026-01-30",
+      "domains": [
+        "anxiety",
+        "function"
+      ],
+      "reporter": "measure_review",
+      "change_cue": true,
+      "ev": {
+        "doc_id": "BH-D115",
+        "line": 10,
+        "start": 688,
+        "end": 878,
+        "quote": "The patient has taken some initial steps, including drafting and sending a message, but continues to delay follow-up and becomes anxious when a task expands beyond a narrowly defined action."
+      },
+      "doc_id": "BH-D115"
+    },
+    {
+      "date": "2026-01-30",
+      "domains": [
+        "function"
+      ],
+      "reporter": "measure_review",
+      "change_cue": false,
+      "ev": {
+        "doc_id": "BH-D115",
+        "line": 12,
+        "start": 1309,
+        "end": 1393,
+        "quote": "Family support may help the patient carry out the agreed tasks between appointments."
+      },
+      "doc_id": "BH-D115"
+    }
+  ],
+  "sources": [
+    {
+      "doc_id": "BH-D001",
+      "role": "authorization",
+      "signed": false,
+      "title": "Harbor Grove Behavioral Health | Administrative correspondence received 2026-01-04, 15:26 local",
+      "recorded_at": "2026-01-04T15:26",
+      "files": [
+        "group_authorization_letter.txt"
+      ],
+      "sha256": "d41610847f81c65c"
+    },
+    {
+      "doc_id": "BH-D002",
+      "role": "clinical_note",
+      "signed": true,
+      "title": "Harbor Grove Behavioral Health | Outpatient psychotherapy | Rowan Mercer | DOB 1991-04-12 | MRN HG-M042",
+      "recorded_at": "2026-01-05T12:18",
+      "files": [
+        "intake_and_individual_jan05.txt"
+      ],
+      "sha256": "b67c65678b6ac2fb"
+    },
+    {
+      "doc_id": "BH-D003",
+      "role": "plan",
+      "signed": true,
+      "title": "Harbor Grove Behavioral Health | Outpatient treatment plan | Rowan Mercer | DOB 1991-04-12 | MRN HG-M042",
+      "recorded_at": "2026-01-05T13:05",
+      "files": [
+        "signed_treatment_plan_jan05.txt"
+      ],
+      "sha256": "75aa9a41cdc44f65"
+    },
+    {
+      "doc_id": "BH-D004",
+      "role": "clinical_note",
+      "signed": true,
+      "title": "Harbor Grove Behavioral Health | Coping skills group | Service date 2026-01-06 | Group scheduled 10:00\u201311:30 local",
+      "recorded_at": "2026-01-06T12:02",
+      "files": [
+        "group_facilitator_jan06.txt"
+      ],
+      "sha256": "e0787329769b470b"
+    },
+    {
+      "doc_id": "BH-D005",
+      "role": "attendance",
+      "signed": true,
+      "title": "Harbor Grove Behavioral Health | Group desk attendance extract | Patient: Rowan Mercer | DOB 1991-04-12 | MRN HG-M042",
+      "recorded_at": "2026-01-12T15:10",
+      "files": [
+        "early_group_attendance_roster.txt"
+      ],
+      "sha256": "7e07e24cc30ead66"
+    },
+    {
+      "doc_id": "BH-D006",
+      "role": "schedule",
+      "signed": false,
+      "title": "Harbor Grove Behavioral Health | Appointment desk | Rowan Mercer | DOB 1991-04-12 | MRN HG-M042",
+      "recorded_at": "2026-01-16T16:50",
+      "files": [
+        "early_appointment_status_export.txt"
+      ],
+      "sha256": "37daf4c81e90fd63"
+    },
+    {
+      "doc_id": "BH-D007",
+      "role": "clinical_note",
+      "signed": true,
+      "title": "Harbor Grove Behavioral Health | Family psychotherapy | Rowan Mercer | DOB 1991-04-12 | MRN HG-M042",
+      "recorded_at": "2026-01-09T16:24",
+      "files": [
+        "family_primary_jan09.txt"
+      ],
+      "sha256": "6c62801a14dde43a"
+    },
+    {
+      "doc_id": "BH-D008",
+      "role": "clinical_note",
+      "signed": true,
+      "title": "Harbor Grove Behavioral Health | Family service | Rowan Mercer | DOB 1991-04-12 | MRN HG-M042",
+      "recorded_at": "2026-01-10T08:42",
+      "files": [
+        "family_cofacilitator_jan09.txt"
+      ],
+      "sha256": "8ce4232b199ce45c"
+    },
+    {
+      "doc_id": "BH-D009",
+      "role": "clinical_note",
+      "signed": true,
+      "title": "Harbor Grove Behavioral Health | Coping skills group | Rowan Mercer | DOB 1991-04-12 | MRN HG-M042 | Encounter HG-E105",
+      "recorded_at": "2026-01-12T12:20",
+      "files": [
+        "group_facilitator_jan12.txt"
+      ],
+      "sha256": "5c8ec09574e9ff6b"
+    },
+    {
+      "doc_id": "BH-D010",
+      "role": "clinical_note",
+      "signed": true,
+      "title": "Harbor Grove Behavioral Health | Prescriber visit | Rowan Mercer | DOB 1991-04-12 | MRN HG-M042",
+      "recorded_at": "2026-01-13T10:04",
+      "files": [
+        "medication_review_jan13.txt"
+      ],
+      "sha256": "a7d23e60c5652a34"
+    },
+    {
+      "doc_id": "BH-D011",
+      "role": "clinical_note",
+      "signed": true,
+      "title": "Harbor Grove Behavioral Health | Individual psychotherapy | Rowan Mercer | DOB 1991-04-12 | MRN HG-M042",
+      "recorded_at": "2026-01-14T13:16",
+      "files": [
+        "individual_therapy_jan14.txt"
+      ],
+      "sha256": "43c370abe5553c04"
+    },
+    {
+      "doc_id": "BH-D012",
+      "role": "clinical_note",
+      "signed": true,
+      "title": "Harbor Grove Behavioral Health | Family collateral | Patient: Rowan Mercer | DOB 1991-04-12 | MRN HG-M042",
+      "recorded_at": "2026-01-16T16:08",
+      "files": [
+        "partner_collateral_jan16.txt"
+      ],
+      "sha256": "e5fd19df2a572629"
+    },
+    {
+      "doc_id": "BH-D013",
+      "role": "measure",
+      "signed": false,
+      "title": "Harbor Grove Behavioral Health | Measurement review | Rowan Mercer | DOB 1991-04-12 | MRN HG-M042",
+      "recorded_at": null,
+      "files": [
+        "symptom_measure_review_jan16.txt"
+      ],
+      "sha256": "e50c3d68fce26a95"
+    },
+    {
+      "doc_id": "BH-D014",
+      "role": "measure",
+      "signed": false,
+      "title": "Harbor Grove Behavioral Health | Administrative import receipt | Rowan Mercer | DOB 1991-04-12 | MRN HG-M042",
+      "recorded_at": "2026-01-26T07:44",
+      "files": [
+        "imported_measure_summary_received_jan26.txt"
+      ],
+      "sha256": "a0f85677ed804b5a"
+    },
+    {
+      "doc_id": "BH-D015",
+      "role": "schedule",
+      "signed": false,
+      "title": "Harbor Grove Behavioral Health | Scheduling support log | Rowan Mercer | DOB 1991-04-12 | MRN HG-M042",
+      "recorded_at": "2026-01-08T15:52",
+      "files": [
+        "missed_visit_outreach_jan08.txt"
+      ],
+      "sha256": "54ca326e43fa39b2"
+    },
+    {
+      "doc_id": "BH-D016",
+      "role": "schedule",
+      "signed": false,
+      "title": "Harbor Grove Behavioral Health | Program operations | Patient copy: Rowan Mercer | DOB 1991-04-12 | MRN HG-M042",
+      "recorded_at": "2026-01-15T08:12",
+      "files": [
+        "group_cancellation_notice_jan15.txt"
+      ],
+      "sha256": "8f3a80c8ba0c0063"
+    },
+    {
+      "doc_id": "BH-D101",
+      "role": "clinical_note",
+      "signed": true,
+      "title": "HARBOR GROVE BEHAVIORAL HEALTH | Skills group clinical record | Service date: January 19, 2026",
+      "recorded_at": "2026-01-19T12:08",
+      "files": [
+        "BH-D101_group_content_2026-01-19.txt"
+      ],
+      "sha256": "3a71afa112bada24"
+    },
+    {
+      "doc_id": "BH-D102",
+      "role": "attendance",
+      "signed": true,
+      "title": "HARBOR GROVE BEHAVIORAL HEALTH | Patient-specific attendance roster extract",
+      "recorded_at": "2026-01-19T12:14",
+      "files": [
+        "BH-D102_original_attendance_2026-01-19.txt"
+      ],
+      "sha256": "42c15f51ad18aca7"
+    },
+    {
+      "doc_id": "BH-D103",
+      "role": "correction",
+      "signed": true,
+      "title": "HARBOR GROVE BEHAVIORAL HEALTH | Attendance correction | Entered January 20, 2026",
+      "recorded_at": "2026-01-20T08:42",
+      "files": [
+        "BH-D103_attendance_correction_2026-01-20.txt"
+      ],
+      "sha256": "c46d64d718409ceb"
+    },
+    {
+      "doc_id": "BH-D104",
+      "role": "retransmission",
+      "signed": true,
+      "title": "HARBOR GROVE BEHAVIORAL HEALTH | Records inbox cover sheet",
+      "recorded_at": "2026-01-26T16:31",
+      "files": [
+        "BH-D104_resent_roster_received_2026-01-26.txt"
+      ],
+      "sha256": "e40c1406cfb87bcb"
+    },
+    {
+      "doc_id": "BH-D105",
+      "role": "clinical_note",
+      "signed": true,
+      "title": "HARBOR GROVE BEHAVIORAL HEALTH | Individual psychotherapy | Encounter HG-E111",
+      "recorded_at": "2026-01-19T12:32",
+      "files": [
+        "BH-D105_individual_2026-01-19.txt"
+      ],
+      "sha256": "94154450d00e51b6"
+    },
+    {
+      "doc_id": "BH-D106",
+      "role": "clinical_note",
+      "signed": true,
+      "title": "HARBOR GROVE BEHAVIORAL HEALTH | Individual psychotherapy | Encounter HG-E112 | Appointment HG-A112",
+      "recorded_at": "2026-01-21T15:04",
+      "files": [
+        "BH-D106_telehealth_2026-01-21.txt"
+      ],
+      "sha256": "101dc6f810ec514d"
+    },
+    {
+      "doc_id": "BH-D107",
+      "role": "clinical_note",
+      "signed": true,
+      "title": "HARBOR GROVE BEHAVIORAL HEALTH | Skills group activity record extract",
+      "recorded_at": "2026-01-29T12:11",
+      "files": [
+        "BH-D107_group_activity_records_2026-01-22_and_29.txt"
+      ],
+      "sha256": "1a6a40d59a0f8c07"
+    },
+    {
+      "doc_id": "BH-D108",
+      "role": "attendance",
+      "signed": true,
+      "title": "HARBOR GROVE BEHAVIORAL HEALTH | Outpatient attendance and appointment disposition extract",
+      "recorded_at": "2026-01-30T17:10",
+      "files": [
+        "BH-D108_final_attendance_and_cancellation_register.txt"
+      ],
+      "sha256": "d5c0764a20c79ad7"
+    },
+    {
+      "doc_id": "BH-D109",
+      "role": "clinical_note",
+      "signed": true,
+      "title": "HARBOR GROVE BEHAVIORAL HEALTH | Care coordination | Encounter HG-E114",
+      "recorded_at": "2026-01-23T10:02",
+      "files": [
+        "BH-D109_care_coordination_2026-01-23.txt"
+      ],
+      "sha256": "9736ef9cd094d517"
+    },
+    {
+      "doc_id": "BH-D110",
+      "role": "clinical_note",
+      "signed": true,
+      "title": "HARBOR GROVE BEHAVIORAL HEALTH | Individual psychotherapy | Encounter HG-E115 | Appointment HG-A115",
+      "recorded_at": "2026-01-26T11:16",
+      "files": [
+        "BH-D110_individual_primary_record_2026-01-26.txt"
+      ],
+      "sha256": "9f17a5d74eceac8f"
+    },
+    {
+      "doc_id": "BH-D111",
+      "role": "clinical_note",
+      "signed": true,
+      "title": "HARBOR GROVE BEHAVIORAL HEALTH | Participating clinician psychotherapy record",
+      "recorded_at": "2026-01-26T12:03",
+      "files": [
+        "BH-D111_individual_second_record_2026-01-26.txt"
+      ],
+      "sha256": "8c37a8242485dffa"
+    },
+    {
+      "doc_id": "BH-D112",
+      "role": "draft",
+      "signed": false,
+      "title": "HARBOR GROVE BEHAVIORAL HEALTH | Administrative chart extract | Produced January 30, 2026, 17:25",
+      "recorded_at": "2026-01-30T17:25",
+      "files": [
+        "BH-D112_draft_note_and_charge_extract_2026-01-27.txt"
+      ],
+      "sha256": "42c79aa108410248"
+    },
+    {
+      "doc_id": "BH-D113",
+      "role": "clinical_note",
+      "signed": true,
+      "title": "HARBOR GROVE BEHAVIORAL HEALTH | Family psychotherapy | Encounter HG-E119",
+      "recorded_at": "2026-01-30T14:18",
+      "files": [
+        "BH-D113_family_therapy_2026-01-30.txt"
+      ],
+      "sha256": "15bbe6dcf5c2cfb8"
+    },
+    {
+      "doc_id": "BH-D114",
+      "role": "clinical_note",
+      "signed": true,
+      "title": "HARBOR GROVE BEHAVIORAL HEALTH | Medication management | Encounter HG-E120",
+      "recorded_at": "2026-01-30T16:02",
+      "files": [
+        "BH-D114_medication_management_2026-01-30.txt"
+      ],
+      "sha256": "8e4453a6c3c8a3ca"
+    },
+    {
+      "doc_id": "BH-D115",
+      "role": "measure",
+      "signed": true,
+      "title": "HARBOR GROVE BEHAVIORAL HEALTH | Symptom questionnaire and chart review",
+      "recorded_at": "2026-01-30T16:20",
+      "files": [
+        "BH-D115_symptom_measure_review_2026-01-30.txt"
+      ],
+      "sha256": "de4aa24e9c52945a"
+    }
+  ],
+  "checks": [
+    {
+      "check": "patient_in_two_places",
+      "severity": "ok",
+      "detail": "no overlapping patient-present intervals"
+    }
+  ],
+  "generated": {
+    "extractor": "rules:rules-1.3",
+    "policy": "authority",
+    "digest": "e688cfacc52b3dc5",
+    "documents": 31
+  }
+}

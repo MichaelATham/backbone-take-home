@@ -1,0 +1,198 @@
+{
+  "machine": {
+    "python": "3.10.12",
+    "platform": "Linux-6.8.0-149-generic-aarch64-with-glibc2.35",
+    "cpu_count": 4
+  },
+  "extractor": "rules:rules-1.3",
+  "cold": {
+    "files": 31,
+    "files_rehashed": 31,
+    "unique_documents": 31,
+    "duplicate_files": 0,
+    "extracted": 31,
+    "extraction_cache_hits": 0,
+    "patients_total": 1,
+    "patients_reconciled": 1,
+    "patients_skipped_unchanged": 0,
+    "extractor": "rules:rules-1.3",
+    "policy": "authority",
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "cost_usd": 0.0,
+    "files_removed": 0,
+    "t_scan_s": 0.0017,
+    "t_extract_s": 0.0391,
+    "t_reconcile_s": 0.004,
+    "t_total_s": 0.0461,
+    "store_bytes": 307200
+  },
+  "warm": {
+    "files": 31,
+    "files_rehashed": 0,
+    "unique_documents": 31,
+    "duplicate_files": 0,
+    "extracted": 0,
+    "extraction_cache_hits": 31,
+    "patients_total": 1,
+    "patients_reconciled": 0,
+    "patients_skipped_unchanged": 1,
+    "extractor": "rules:rules-1.3",
+    "policy": "authority",
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "cost_usd": 0.0,
+    "files_removed": 0,
+    "t_scan_s": 0.0004,
+    "t_extract_s": 0.0003,
+    "t_reconcile_s": 0.0001,
+    "t_total_s": 0.0008,
+    "store_bytes": 307200
+  },
+  "questions": [
+    {
+      "id": "DEV-01",
+      "question": "For January 5\u201330, 2026, how many therapy sessions did Rowan attend, by service t",
+      "median_ms": 0.39,
+      "p95_ms": 0.45
+    },
+    {
+      "id": "DEV-02",
+      "question": "How many therapy minutes and hours did Rowan actually receive during the review ",
+      "median_ms": 0.42,
+      "p95_ms": 0.48
+    },
+    {
+      "id": "DEV-03",
+      "question": "For each week, did the delivered therapy meet the goal documented in Rowan\u2019s tre",
+      "median_ms": 0.48,
+      "p95_ms": 0.54
+    },
+    {
+      "id": "DEV-04",
+      "question": "Reconstruct the care on January 19 and January 21. How many therapy contacts and",
+      "median_ms": 0.34,
+      "p95_ms": 0.39
+    },
+    {
+      "id": "DEV-05",
+      "question": "Summarize the documented symptom course during the episode and the reason for th",
+      "median_ms": 0.57,
+      "p95_ms": 0.65
+    }
+  ],
+  "collection_question": [
+    {
+      "id": "COLL",
+      "question": "Which patients had two consecutive weeks below their treatment-plan goal?",
+      "median_ms": 0.03,
+      "p95_ms": 0.04
+    }
+  ],
+  "question_new_process_ms": 29.2,
+  "duplicates": {
+    "files": 35,
+    "files_rehashed": 4,
+    "unique_documents": 31,
+    "duplicate_files": 4,
+    "extracted": 0,
+    "extraction_cache_hits": 31,
+    "patients_total": 1,
+    "patients_reconciled": 0,
+    "patients_skipped_unchanged": 1,
+    "extractor": "rules:rules-1.3",
+    "policy": "authority",
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "cost_usd": 0.0,
+    "files_removed": 0,
+    "t_scan_s": 0.0006,
+    "t_extract_s": 0.0017,
+    "t_reconcile_s": 0.0001,
+    "t_total_s": 0.0023,
+    "store_bytes": 315392,
+    "results_unchanged": true
+  },
+  "incremental_new_doc": {
+    "files": 36,
+    "files_rehashed": 1,
+    "unique_documents": 32,
+    "duplicate_files": 4,
+    "extracted": 1,
+    "extraction_cache_hits": 31,
+    "patients_total": 2,
+    "patients_reconciled": 1,
+    "patients_skipped_unchanged": 1,
+    "extractor": "rules:rules-1.3",
+    "policy": "authority",
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "cost_usd": 0.0,
+    "files_removed": 0,
+    "t_scan_s": 0.0005,
+    "t_extract_s": 0.0022,
+    "t_reconcile_s": 0.002,
+    "t_total_s": 0.0048,
+    "store_bytes": 339968,
+    "existing_patient_results_unchanged": true
+  },
+  "abstraction_json_bytes": 99609,
+  "store_bytes_supplied_corpus": 307200,
+  "scale": [
+    {
+      "patients": 100,
+      "documents": 2946,
+      "cold_total_s": 4.2274,
+      "cold_extract_s": 3.9296,
+      "cold_reconcile_s": 0.1647,
+      "cold_scan_s": 0.1331,
+      "docs_per_s": 696.9,
+      "warm_rescan_s": 0.0702,
+      "store_bytes": 25542656,
+      "collection_question_ms": 1.88,
+      "patient_question_ms": 0.62,
+      "consecutive_below_verdicts": {
+        "yes": 93,
+        "depends_on_unresolved": 3,
+        "no": 4
+      }
+    },
+    {
+      "patients": 500,
+      "documents": 14759,
+      "cold_total_s": 26.2846,
+      "cold_extract_s": 24.6663,
+      "cold_reconcile_s": 0.7849,
+      "cold_scan_s": 0.8334,
+      "docs_per_s": 561.5,
+      "warm_rescan_s": 0.4021,
+      "store_bytes": 127668224,
+      "collection_question_ms": 12.91,
+      "patient_question_ms": 6.28,
+      "consecutive_below_verdicts": {
+        "yes": 443,
+        "depends_on_unresolved": 23,
+        "no": 34
+      }
+    }
+  ],
+  "llm_estimate": {
+    "note": "ESTIMATE, not measured (no API access in the build environment)",
+    "tokens_in": 40391,
+    "tokens_out": 13950,
+    "per_doc_tokens": [
+      1302,
+      450
+    ],
+    "price_assumptions_usd_per_mtok": {
+      "gpt-4.1-mini": [
+        0.4,
+        1.6
+      ],
+      "claude-haiku-4-5": [
+        1.0,
+        5.0
+      ]
+    }
+  }
+}

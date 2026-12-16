@@ -1,0 +1,162 @@
+{
+  "question": "Summarize the documented symptom course during the episode and the reason for the additional individual contact on January 19. Which symptom assessments are distinct, and what conclusions about progress can and cannot be supported?",
+  "id": "DEV-05",
+  "intents": [
+    "days",
+    "symptoms"
+  ],
+  "patients": [
+    "HG-M042"
+  ],
+  "collection": false,
+  "sections": {
+    "HG-M042": {
+      "period": [
+        "2026-01-05",
+        "2026-01-30"
+      ],
+      "sessions": {
+        "by_type": {
+          "individual": 5,
+          "group": 5,
+          "family": 2
+        },
+        "by_type_high": {
+          "individual": 5,
+          "group": 5,
+          "family": 2
+        },
+        "total": [
+          12,
+          12
+        ],
+        "distinct_days": [
+          11,
+          11
+        ],
+        "encounters": [
+          "HG-E101",
+          "HG-E102",
+          "HG-E104",
+          "HG-E105",
+          "HG-E107",
+          "HG-E110",
+          "HG-E111",
+          "HG-E112",
+          "HG-E113",
+          "HG-E115",
+          "HG-E118",
+          "HG-E119"
+        ],
+        "unresolved": []
+      },
+      "minutes_total": [
+        585,
+        595
+      ],
+      "weeks": [
+        {
+          "week_start": "2026-01-05",
+          "week_end": "2026-01-11",
+          "days_low": 3,
+          "days_high": 3,
+          "minutes_low": 140,
+          "minutes_high": 140,
+          "status": "not_met",
+          "uncertain": [],
+          "partial": false
+        },
+        {
+          "week_start": "2026-01-12",
+          "week_end": "2026-01-18",
+          "days_low": 2,
+          "days_high": 2,
+          "minutes_low": 120,
+          "minutes_high": 120,
+          "status": "not_met",
+          "uncertain": [],
+          "partial": false
+        },
+        {
+          "week_start": "2026-01-19",
+          "week_end": "2026-01-25",
+          "days_low": 3,
+          "days_high": 3,
+          "minutes_low": 180,
+          "minutes_high": 180,
+          "status": "met",
+          "uncertain": [],
+          "partial": false
+        },
+        {
+          "week_start": "2026-01-26",
+          "week_end": "2026-02-01",
+          "days_low": 3,
+          "days_high": 3,
+          "minutes_low": 145,
+          "minutes_high": 155,
+          "status": "undetermined",
+          "uncertain": [
+            "HG-E115"
+          ],
+          "partial": true
+        }
+      ],
+      "consecutive_below": {
+        "verdict": "yes",
+        "definite_pairs": [
+          [
+            "2026-01-05",
+            "2026-01-12"
+          ]
+        ],
+        "possible_pairs": []
+      },
+      "measures": [
+        {
+          "instrument": "PHQ-9",
+          "score": 18,
+          "completed": "2026-01-05",
+          "primary_source": "BH-D002"
+        },
+        {
+          "instrument": "PHQ-9",
+          "score": 14,
+          "completed": "2026-01-16",
+          "primary_source": "BH-D013"
+        },
+        {
+          "instrument": "PHQ-9",
+          "score": 10,
+          "completed": "2026-01-30",
+          "primary_source": "BH-D115"
+        }
+      ],
+      "days": {
+        "2026-01-19": [
+          {
+            "key": "HG-E110",
+            "service": "group",
+            "status": "attended",
+            "minutes": {
+              "low": 60,
+              "high": 60,
+              "resolved": true
+            }
+          },
+          {
+            "key": "HG-E111",
+            "service": "individual",
+            "status": "attended",
+            "minutes": {
+              "low": 30,
+              "high": 30,
+              "resolved": true
+            }
+          }
+        ]
+      }
+    }
+  },
+  "latency_ms": 1.05
+}
